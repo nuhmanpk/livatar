@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (unreleased)
+## 0.6.0
 
 ### New
 - **Gear for every style**: `headwear` (23 hats and headpieces), `eyewear` (13), `effect` (15: sparkles, hearts, zzz, snow, blush, freckles, moustache, glow, rainbow, fire…), `status` corner badges (online, away, busy, offline, verified, star, live, new) and `accent` color. Placement follows each style's own eyes, so a crown sits on a fruit as well as on a memoji. Styles can fine-tune with `gearFit`.
