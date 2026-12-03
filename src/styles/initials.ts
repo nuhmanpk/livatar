@@ -17,6 +17,7 @@ export const initials = defineStyle<InitialsOptions>({
   colors: ['#7f5af0', '#2cb67d', '#ef4565', '#3da9fc', '#ff8906', '#e45858', '#00a6a6', '#6246ea'],
   defaults: { chars: 2, face: true, weight: 'random' },
   variants: { chars: [1, 2, 3], face: [true, false], weight: ['bold', 'medium'] },
+  gearFit: { scale: 0.55 },
   render({ seed, background, mood, pick, options: o }) {
     const src = (o.name ?? seed).trim()
     const words = src.split(/[\s._@-]+/).filter(Boolean)

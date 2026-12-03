@@ -264,7 +264,7 @@ Palettes: `import { palettes } from 'livatar'` gives you `pastel`, `vivid`, `can
 
 ### Style options
 
-Every option accepts `'random'` (the default), which means the seed picks it. `style.variants` lists the choices for each option, which is handy for building pickers.
+Every option accepts `'random'` (the default), which means the seed picks it. `variantsOf(style)` lists the choices for each option (including gear and extra colors), which is handy for building pickers.
 
 - **buddy:**
   - `hair`: `short`, `curly`, `bun`, `spiky`, `long`, `beanie`, `bald`, `afro`, `mohawk`, `ponytail`
@@ -280,6 +280,25 @@ Every option accepts `'random'` (the default), which means the seed picks it. `s
 - **bot:** `eyes` (`round`, `square`, `visor`, `happy`), `antenna` (`single`, `double`, `none`), `glow`
 - **blob:** `eyes` (`dot`, `round`, `tall`, `happy`), `mouth` (`smile`, `grin`, `o`, `cat`, `flat`), `blush`, `spots`
 - **pixel:** `density` (0 to 1)
+
+### Gear (every style)
+
+Hats, glasses, effects and status badges work on all styles. Placement follows each character's eyes, gear moves with the head, and tall pieces shrink to stay in the frame. Gear defaults to `'none'` and never uses the seed, so existing avatars and codes do not change.
+
+```js
+import { createAvatar, mount, memoji, useGear } from 'livatar'
+useGear() // once, when you use createAvatar/mount with single style imports
+
+mount(el, memoji, { seed: user.id, options: { headwear: 'crown', eyewear: 'round', effect: 'sparkles', status: 'online', accent: '#6c63ff' } })
+```
+
+- `headwear`: `party`, `crown`, `beanie`, `cap`, `tophat`, `wizard`, `halo`, `bow`, `flower`, `headphones`, `santa`, `cowboy`, `tiara`, `horns`, `antenna`, `chef`, `graduation`, `viking`, `bunny`, `cat`, `propeller`, `pirate`, `bandana`
+- `eyewear`: `round`, `square`, `sun`, `aviator`, `heart`, `star`, `monocle`, `visor`, `3d`, `goggles`, `mask`, `cateye`, `pixel`
+- `effect`: `sparkles`, `hearts`, `stars`, `zzz`, `notes`, `confetti`, `snow`, `bubbles`, `blush`, `freckles`, `bandaid`, `moustache`, `glow`, `rainbow`, `fire`
+- `status` (corner badge): `online`, `away`, `busy`, `offline`, `verified`, `star`, `live`, `new`
+- `accent`: any CSS color for the gear (each piece has its own default)
+
+Code-based APIs (`render`, `mountCode`, `LivatarCode`, `<live-avatar>`, the avatar API) turn gear on for you. Color options (`skin`, `hairColor`, `fur`, `shirt`…) accept any hex, and `variantsOf(style)` returns every choice (the style's own, extra colors and gear): use it instead of `style.variants` for pickers. A custom style can tune gear placement with `gearFit: { scale, dy }`.
 
 ## API
 

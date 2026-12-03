@@ -27,6 +27,14 @@ Install: `npm i livatar`. Agent skill: https://nuhmanpk.github.io/livatar/SKILL.
 - dev (developer at work): activity (coding thinking debugging solved coffee reviewing shipping stuck), hair (short long curly bun buzz beanie), skin, hairColor, hoodie, glasses, headphones
 - Moods: neutral happy sad angry surprised sleepy love wink silly confused laugh cool cry scared smug starstruck
 
+## Gear (every style, default 'none', never random)
+- `options.headwear`: party crown beanie cap tophat wizard halo bow flower headphones santa cowboy tiara horns antenna chef graduation viking bunny cat propeller pirate bandana
+- `options.eyewear`: round square sun aviator heart star monocle visor 3d goggles mask cateye pixel
+- `options.effect`: sparkles hearts stars zzz notes confetti snow bubbles blush freckles bandaid moustache glow rainbow fire
+- `options.status` (corner badge): online away busy offline verified star live new · `options.accent`: any CSS color for the gear
+- Gear placement follows each style's eyes. Code APIs (`render`, `mountCode`, `LivatarCode`, `<live-avatar>`) draw gear automatically; with `createAvatar`/`mount` and a single style import, call `useGear()` once.
+- Color options (skin, hairColor, fur, shirt…) accept any hex; `variantsOf(style)` lists every choice for pickers, including gear and extra colors.
+
 ## Extras
 - `describe(config) → "A happy owl"` alt text. Style `initials` (options.name, chars).
 - Server: `import { avatarHandler } from 'livatar/server'` → `(Request) => Response`; URLs `/<style>/<seed>.svg?mood=&size=&<option>=`, `/<code>.svg`
@@ -78,6 +86,11 @@ Palettes: pastel, vivid, candy, ocean, forest, sunset, mono, neon, retro, earth
 - mouth: smile, grin, o, cat, flat
 - blush: false, true
 - spots: false, true
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### buddy
 - hair: short, curly, bun, spiky, long, beanie, bald, afro, mohawk, ponytail
@@ -87,129 +100,254 @@ Palettes: pastel, vivid, candy, ocean, forest, sunset, mono, neon, retro, earth
 - accessory: none, earrings, headphones, cap, bow
 - clothes: tee, hoodie, collar, vneck
 - freckles: false, true
-- skin: #ffe0c4, #f7c9a2, #e8ad7f, #c98a5a, #9b6337, #6b4226
-- hairColor: #2b1d17, #4a312c, #8a4b26, #b8763c, #e0b45c, #e9e2dc, #c43c2a, #3b3f8f
+- skin: #ffe0c4, #f7c9a2, #e8ad7f, #c98a5a, #9b6337, #6b4226, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #2b1d17, #4a312c, #8a4b26, #b8763c, #e0b45c, #e9e2dc, #c43c2a, #3b3f8f, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### bot
 - eyes: round, square, visor, happy
 - antenna: single, double, none
-- glow: #5cf2ff, #7cff9a, #ffd65c, #ff6b9a, #b88cff
+- glow: #5cf2ff, #7cff9a, #ffd65c, #ff6b9a, #b88cff, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### pixel
 - density: 0.35, 0.45, 0.55, 0.65, 0.75
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### animal
 - species: cat, dog, bear, bunny, fox, panda, frog, mouse, shark, penguin, owl, chick, parrot, pig, koala, lion
-- fur: #f4a259, #c68b59, #8b5a3c, #a3a3a3, #5a5560, #efe2cf, #7ccf6b, #7f9cc0, #ffd84d, #ffb3c1
+- fur: #f4a259, #c68b59, #8b5a3c, #a3a3a3, #5a5560, #efe2cf, #7ccf6b, #7f9cc0, #ffd84d, #ffb3c1, #2b2b2b, #6b4f3a, #d9b38c, #f2e5d0, #ff9f68, #b8c4d6, #c6a6ff, #9be3c4
 - pattern: none, spots, stripe
 - whiskers: true, false
 - outline: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### monster
 - eyes: 1, 2, 3
 - horns: none, small, curly, antenna
 - teeth: none, fangs, snaggle
 - spots: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### ghost
 - accessory: none, bow, hat, crown, halo
 - blush: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### emoji
 - tone: yellow, orange, pink, blue, green
 - eyes: dot, oval, sparkle
 - mouth: smile, grin, flat, o
 - blush: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### initials
 - chars: 1, 2, 3
 - face: true, false
 - weight: bold, medium
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### food
 - kind: avocado, toast, donut, sushi, onigiri, cupcake, strawberry, watermelon, icecream, boba, taco, egg
 - topping: true, false
 - outline: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### plant
 - kind: cactus, succulent, monstera, sprout, sunflower, tulip, bonsai, mushroom
 - pot: terracotta, round, square, hanging
 - flower: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### dino
 - kind: trex, triceratops, stego, bronto, ptero, dragon
 - spots: true, false
 - hat: none, party, crown, cap
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### alien
 - eyes: 1, 2, 3
 - antenna: none, bobble, double, swirly
 - head: round, bulb, wide, jelly
 - helmet: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### planet
 - kind: earth, saturn, mars, moon, sun, gas, comet, star, heart, cloud
 - satellite: true, false
 - stars: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### clay
-- skin: #ffd9c2, #f5c3a0, #e3a27a, #c27f57, #8f5a3c, #b8e3c9, #c9c2f5
+- skin: #ffd9c2, #f5c3a0, #e3a27a, #c27f57, #8f5a3c, #b8e3c9, #c9c2f5, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
 - hair: short, curly, bun, bald, beanie
-- hairColor: #4a3328, #2e2430, #a8673f, #e8c37a, #e98a8a, #8a7bd6
-- outfit: #9ad0f5, #f5a8c0, #b7e4a8, #ffd28a, #c3b2f5, #f7b993
+- hairColor: #4a3328, #2e2430, #a8673f, #e8c37a, #e98a8a, #8a7bd6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- outfit: #9ad0f5, #f5a8c0, #b7e4a8, #ffd28a, #c3b2f5, #f7b993, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### memoji
 - hair: curlyTop, wavy, buzz, long, bun, bald
 - beard: none, stubble, full, goatee
 - glasses: none, round, aviator, square
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6
-- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### ui
 - kind: toggle, bell, folder, trash, lock, gear, cart, chat
 - badge: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### device
 - kind: phone, laptop, watch, camera, headphones, tv, tablet, gamepad
 - screen: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### fruit
 - kind: apple, banana, cherry, lemon, peach, grape, orange, pear, pineapple, kiwi
 - leaf: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### drink
 - kind: coffee, tea, juicebox, soda, milk, bottle, smoothie, cocoa
 - steam: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### vehicle
 - kind: car, bus, rocket, plane, scooter, van, train, boat
 - color: red, blue, yellow, green, pink, orange, purple, teal
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### tech
 - kind: server, database, cloud, chip, terminal, plug, router, drive
 - leds: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### money
 - kind: coin, wallet, piggy, card, receipt, gem, bag, bill
 - sparkle: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### home
 - kind: house, lamp, sofa, door, key, mug, clock, bed
 - smoke: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### office
 - kind: clipboard, calendar, note, paperclip, folder, stapler, pencil, briefcase
 - lines: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### dev
 - activity: coding, thinking, debugging, solved, coffee, reviewing, shipping, stuck
 - hair: short, long, curly, bun, buzz, beanie
-- skin: #ffe0c4, #f3c29b, #d99a6c, #a86b42, #6b4226
-- hairColor: #2b1d17, #5a3825, #b8763c, #e0b45c, #c43c2a, #3b3f8f
-- hoodie: #5b7cfa, #2ec4b6, #ff6b8b, #8e6cf0, #ff9f43, #3d4a66, #4cc38a
+- skin: #ffe0c4, #f3c29b, #d99a6c, #a86b42, #6b4226, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #2b1d17, #5a3825, #b8763c, #e0b45c, #c43c2a, #3b3f8f, #0f0d0c, #2b1d14, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- hoodie: #5b7cfa, #2ec4b6, #ff6b8b, #8e6cf0, #ff9f43, #3d4a66, #4cc38a, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
 - glasses: true, false
 - headphones: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### human
 - age: baby, toddler, kid, teen, adult, senior
@@ -222,137 +360,292 @@ Palettes: pastel, vivid, candy, ocean, forest, sunset, mono, neon, retro, earth
 - skin: porcelain, light, medium, tan, brown, deep
 - hairColor: black, brown, auburn, blonde, ginger, grey, white, pink, lilac, mint, blue
 - eyes: brown, dark, hazel, green, blue, grey
-- clothesColor: #e9725f, #f2b35b, #5fa59a, #5b7fd1, #9a7bd6, #3e4a63, #e6dcc8, #d9667f, #6c9a5a, #4a8fb8
+- clothesColor: #e9725f, #f2b35b, #5fa59a, #5b7fd1, #9a7bd6, #3e4a63, #e6dcc8, #d9667f, #6c9a5a, #4a8fb8, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
 - freckles: true, false
 - pacifier: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### ai
 - kind: gemini, claude, grok, chatgpt
 - glow: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### weather
 - kind: raincloud, snowflake, lightning, rainbow, umbrella, tornado, snowman, droplet
 - sparkles: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### sport
 - kind: soccer, basketball, tennis, baseball, football, bowling, trophy, volleyball
 - motion: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### music
 - kind: guitar, drum, note, mic, trumpet, vinyl, piano, maraca
 - notes: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### sea
 - kind: fish, octopus, crab, whale, jellyfish, starfish, puffer, turtle
 - bubbles: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### bug
 - kind: bee, ladybug, butterfly, snail, caterpillar, ant, spider, firefly
 - flower: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### magic
 - kind: crystalball, potion, hat, spellbook, wand, crystal, cauldron, scroll
 - sparkles: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### party
 - kind: balloon, gift, cake, partyhat, popper, candle, pinata, disco
 - confetti: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### season
 - kind: pumpkin, acorn, leaf, pinecone, chestnut, mitten, sandcastle, snowglobe
 - falling: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### tool
 - kind: hammer, wrench, screwdriver, saw, drill, toolbox, roller, tape
 - finish: classic, candy
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### anime
 - hair: spiky, fringe, bob, twintails, ponytail
-- eyeColor: #3b6fd8, #c0392b, #2e9e6a, #8e44ad, #d68910, #4a3426
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #4a6cf7, #ff7eb6, #e8e8f0
-- shirt: #1f2a44, #f4f1ea, #c0392b, #5b7cfa, #2ec4b6, #3d405b
+- eyeColor: #3b6fd8, #c0392b, #2e9e6a, #8e44ad, #d68910, #4a3426, #3b2a1e, #6b4423, #2f6f4f, #3b6fa8, #7a8a99, #8a3ffc, #c43c3c, #d4a017
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #4a6cf7, #ff7eb6, #e8e8f0, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #1f2a44, #f4f1ea, #c0392b, #5b7cfa, #2ec4b6, #3d405b, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### notion
 - hair: short, curly, long, bun, mohawk, side, bald
 - accessory: none, glasses, earring, cap, headphones
 - beard: none, stubble, full, mustache
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### chibi
 - hair: fluffy, bowl, tuft, pigtails, long
 - hat: none, beanie, cat, bow, flower
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6
-- outfit: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- outfit: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### flat
 - hair: bob, afro, quiff, long, bun, bald
 - pattern: none, dots, stripes, zigzag
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #8f7cf8, #5fb4ff
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6
-- shirt: #ff5a5f, #ffb400, #00a699, #3d5afe, #7b61ff, #1e1e2f, #ff8a3d
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #8f7cf8, #5fb4ff, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #ff5a5f, #ffb400, #00a699, #3d5afe, #7b61ff, #1e1e2f, #ff8a3d, #1f1a2e, #ffffff, #e8414f, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### lowpoly
 - hair: crop, spiky, long, bald
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6
-- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### sketch
 - hair: messy, slick, long, curly, bald
-- pencil: #3a3a3a, #2b3a67, #5a3d2b, #7a2e2e
-- paper: #fbf8f1, #f4efe3, #ffffff, #eef3f7
+- pencil: #3a3a3a, #2b3a67, #5a3d2b, #7a2e2e, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- paper: #fbf8f1, #f4efe3, #ffffff, #eef3f7, #1f1a2e, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### retro
 - hair: afro, mullet, feathered, pompadour, bald
 - accessory: none, aviators, headband, mustache
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #2b1a12, #4a2a17, #7a4a22, #b5793a, #e0b25c, #9c3b1e
-- shirt: #e2583e, #f2a541, #3b8686, #7b4b94, #c94f7c, #5c6b2e
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #2b1a12, #4a2a17, #7a4a22, #b5793a, #e0b25c, #9c3b1e, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #e2583e, #f2a541, #3b8686, #7b4b94, #c94f7c, #5c6b2e, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### toon
 - hair: quiff, spikes, pigtails, cap, curly, bald
-- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630
-- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6
-- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea
+- skin: #ffe0c7, #f6c9a4, #e2a87e, #c68658, #9c6440, #6e4630, #fde7d6, #f9d4b4, #eebd94, #d9a066, #b5774c, #8d5524, #5c3a21, #3b2416, #ffd6e0, #c8f0d0, #cfe0ff, #e5d4ff
+- hairColor: #1e1a1d, #3b2a22, #6b4429, #b07a45, #e2bf7a, #b8462e, #9a9aa6, #0f0d0c, #2b1d14, #5a3825, #8b5a2b, #c68642, #e6be8a, #f5e1a4, #b03a2e, #e86a92, #7d5ba6, #3d8bff, #2ec4b6, #9aa0ab, #f4f4f4
+- shirt: #5b7cfa, #ff7a8a, #2ec4b6, #ffb347, #8f6bf2, #3d405b, #f4f1ea, #1f1a2e, #ffffff, #e8414f, #ff8a3d, #ffc93c, #4cd28a, #00b3a4, #3db9ff, #3d5afe, #6c63ff, #b56bff, #ff5d8f, #8b5a2b, #9aa0ab, #2e7d32, #0d47a1
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### bean
 - kind: classic, astro, ninja, knight, wizard, detective, hero
 - pattern: plain, spots, stripes, zigzag, hearts, split
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### hero
 - kind: leaf, bolt, frost, blaze, comet, tide, stone, shadow
 - mask: true, false
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### fantasy
 - kind: wizard, elf, dwarf, knight, orc, fairy, witch, bard
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### pirate
 - kind: pirate, explorer, cowboy, viking, samurai, ninja, astronaut, diver
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### job
 - kind: chef, doctor, farmer, firefighter, pilot, scientist, artist, detective
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### creature
 - kind: dragon, unicorn, phoenix, yeti, mermaid, kraken, griffin, golem
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### spooky
 - kind: zombie, vampire, mummy, skeleton, werewolf, pumpkin, reaper, stitched
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### kid
 - kind: baby, toddler, grandma, grandpa, teen, punk, nerd, athlete
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### critter
 - kind: hamster, turtle, goldfish, hedgehog, otter, sloth, raccoon, llama
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### mascot
 - kind: cube, cloud, star, gem, battery, heart
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### scifi
 - kind: cyborg, android, marine, captain, pilot, rogue
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ### myth
 - kind: greek, norse, pharaoh, jackal, gorgon, minotaur, centaur, satyr
+- headwear: none, party, crown, beanie, cap, tophat, wizard, halo, bow, flower, headphones, santa, cowboy, tiara, horns, antenna, chef, graduation, viking, bunny, cat, propeller, pirate, bandana
+- eyewear: none, round, square, sun, aviator, heart, star, monocle, visor, 3d, goggles, mask, cateye, pixel
+- effect: none, sparkles, hearts, stars, zzz, notes, confetti, snow, bubbles, blush, freckles, bandaid, moustache, glow, rainbow, fire
+- status: none, online, away, busy, offline, verified, star, live, new
+- accent: #ff5d8f, #ff8a3d, #ffc93c, #4cd28a, #3db9ff, #6c63ff, #b56bff, #1f1a2e, #ffffff, #e8414f, #00b3a4, #c0c6d0
 
 ## README
 
@@ -622,7 +915,7 @@ Palettes: `import { palettes } from 'livatar'` gives you `pastel`, `vivid`, `can
 
 ### Style options
 
-Every option accepts `'random'` (the default), which means the seed picks it. `style.variants` lists the choices for each option, which is handy for building pickers.
+Every option accepts `'random'` (the default), which means the seed picks it. `variantsOf(style)` lists the choices for each option (including gear and extra colors), which is handy for building pickers.
 
 - **buddy:**
   - `hair`: `short`, `curly`, `bun`, `spiky`, `long`, `beanie`, `bald`, `afro`, `mohawk`, `ponytail`
@@ -638,6 +931,25 @@ Every option accepts `'random'` (the default), which means the seed picks it. `s
 - **bot:** `eyes` (`round`, `square`, `visor`, `happy`), `antenna` (`single`, `double`, `none`), `glow`
 - **blob:** `eyes` (`dot`, `round`, `tall`, `happy`), `mouth` (`smile`, `grin`, `o`, `cat`, `flat`), `blush`, `spots`
 - **pixel:** `density` (0 to 1)
+
+### Gear (every style)
+
+Hats, glasses, effects and status badges work on all styles. Placement follows each character's eyes, gear moves with the head, and tall pieces shrink to stay in the frame. Gear defaults to `'none'` and never uses the seed, so existing avatars and codes do not change.
+
+```js
+import { createAvatar, mount, memoji, useGear } from 'livatar'
+useGear() // once, when you use createAvatar/mount with single style imports
+
+mount(el, memoji, { seed: user.id, options: { headwear: 'crown', eyewear: 'round', effect: 'sparkles', status: 'online', accent: '#6c63ff' } })
+```
+
+- `headwear`: `party`, `crown`, `beanie`, `cap`, `tophat`, `wizard`, `halo`, `bow`, `flower`, `headphones`, `santa`, `cowboy`, `tiara`, `horns`, `antenna`, `chef`, `graduation`, `viking`, `bunny`, `cat`, `propeller`, `pirate`, `bandana`
+- `eyewear`: `round`, `square`, `sun`, `aviator`, `heart`, `star`, `monocle`, `visor`, `3d`, `goggles`, `mask`, `cateye`, `pixel`
+- `effect`: `sparkles`, `hearts`, `stars`, `zzz`, `notes`, `confetti`, `snow`, `bubbles`, `blush`, `freckles`, `bandaid`, `moustache`, `glow`, `rainbow`, `fire`
+- `status` (corner badge): `online`, `away`, `busy`, `offline`, `verified`, `star`, `live`, `new`
+- `accent`: any CSS color for the gear (each piece has its own default)
+
+Code-based APIs (`render`, `mountCode`, `LivatarCode`, `<live-avatar>`, the avatar API) turn gear on for you. Color options (`skin`, `hairColor`, `fur`, `shirt`…) accept any hex, and `variantsOf(style)` returns every choice (the style's own, extra colors and gear): use it instead of `style.variants` for pickers. A custom style can tune gear placement with `gearFit: { scale, dy }`.
 
 ## API
 

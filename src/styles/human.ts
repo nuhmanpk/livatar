@@ -91,6 +91,7 @@ export const human = defineStyle<HumanOptions>({
     age: AGES, gender: GENDERS, hair: HAIRS, facialHair: FACIAL, glasses: GLASSES, accessory: ACCESSORIES, clothes: CLOTHES,
     skin: Object.keys(SKIN), hairColor: Object.keys(HAIR_C), eyes: Object.keys(EYE_C), clothesColor: CLOTH_C, freckles: [true, false], pacifier: [true, false],
   },
+  gearFit: { scale: 1.4, dy: 2 },
   render({ rand, id, mood, options: o }) {
     const want = <T extends string>(v: T | 'random' | undefined, list: readonly T[]): T => (v && v !== 'random' ? v : rand.pick(list))
     const age = want(o.age, ['baby', 'toddler', 'kid', 'kid', 'teen', 'teen', 'adult', 'adult', 'adult', 'senior', 'senior'] as Age[])

@@ -37,7 +37,7 @@ export const retro = defineStyle<RetroOptions>({
       `<pattern id="${id}-${k}" width="${s}" height="${s}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">${C(s / 2, s / 2, s * 0.28, c)}</pattern>`
     const defs =
       dot('d', shade(skin, 0.72)) + dot('h', shade(hc, 0.6), 2.6) + dot('o', shade(shirt, 0.7)) +
-      `<clipPath id="${id}-c"><path d="${HEAD}"/></clipPath>`
+      `<clipPath id="${id}-hc"><path d="${HEAD}"/></clipPath>`
     const sun =
       o.sun === false
         ? ''
@@ -95,7 +95,7 @@ export const retro = defineStyle<RetroOptions>({
       back +
       M(E(28.5, 50, 3.6, 5.6, skin, ` stroke="${INK}" stroke-width="1.4"`)) +
       `<path d="${HEAD}" fill="${skin}" stroke="${INK}" stroke-width="1.8"/>` +
-      `<g clip-path="url(#${id}-c)">${P('M58 22C74 30 76 62 60 78L76 80V20Z', `url(#${id}-d)`)}</g>` +
+      `<g clip-path="url(#${id}-hc)">${P('M58 22C74 30 76 62 60 78L76 80V20Z', `url(#${id}-d)`)}</g>` +
       top +
       `<g data-lv-depth=".6">` +
       eyes +

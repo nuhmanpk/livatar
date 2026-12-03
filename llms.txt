@@ -27,6 +27,14 @@ Install: `npm i livatar`. Agent skill: https://nuhmanpk.github.io/livatar/SKILL.
 - dev (developer at work): activity (coding thinking debugging solved coffee reviewing shipping stuck), hair (short long curly bun buzz beanie), skin, hairColor, hoodie, glasses, headphones
 - Moods: neutral happy sad angry surprised sleepy love wink silly confused laugh cool cry scared smug starstruck
 
+## Gear (every style, default 'none', never random)
+- `options.headwear`: party crown beanie cap tophat wizard halo bow flower headphones santa cowboy tiara horns antenna chef graduation viking bunny cat propeller pirate bandana
+- `options.eyewear`: round square sun aviator heart star monocle visor 3d goggles mask cateye pixel
+- `options.effect`: sparkles hearts stars zzz notes confetti snow bubbles blush freckles bandaid moustache glow rainbow fire
+- `options.status` (corner badge): online away busy offline verified star live new · `options.accent`: any CSS color for the gear
+- Gear placement follows each style's eyes. Code APIs (`render`, `mountCode`, `LivatarCode`, `<live-avatar>`) draw gear automatically; with `createAvatar`/`mount` and a single style import, call `useGear()` once.
+- Color options (skin, hairColor, fur, shirt…) accept any hex; `variantsOf(style)` lists every choice for pickers, including gear and extra colors.
+
 ## Extras
 - `describe(config) → "A happy owl"` alt text. Style `initials` (options.name, chars).
 - Server: `import { avatarHandler } from 'livatar/server'` → `(Request) => Response`; URLs `/<style>/<seed>.svg?mood=&size=&<option>=`, `/<code>.svg`

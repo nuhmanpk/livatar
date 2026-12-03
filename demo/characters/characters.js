@@ -1,4 +1,5 @@
-import { mount, mountCode, createAvatar, styles, palettes, MOODS, encode, randomConfig } from '../../dist/index.js'
+import { mount, mountCode, createAvatar, styles, palettes, MOODS, encode, randomConfig, variantsOf, useGear } from '../../dist/index.js'
+useGear()
 
 const $ = (id) => document.getElementById(id)
 const el = (tag, attrs = {}, ...kids) => {
@@ -77,7 +78,7 @@ const ABOUT = {
 }
 // The gallery must show every kind at least once: pick the option that defines "what it is" and cover all its values.
 const mainKey = (st) => {
-  const v = st.variants || {}
+  const v = variantsOf(st)
   const plain = (l) => l.every((x) => !(typeof x === 'string' && /^#/.test(x)))
   const pref = ['kind', 'species', 'age', 'type', 'shape', 'head'].find((k) => v[k] && plain(v[k]) && v[k].length > 1)
   if (pref) return pref
@@ -108,7 +109,7 @@ for (const n of ORDER) chips.append(el('a', { href: '#ch-' + n, text: n }))
 
 for (const name of ORDER) {
   const st = styles[name]
-  const variants = st.variants || {}
+  const variants = variantsOf(st)
   const keys = Object.keys(variants)
   const gal = el('div', { class: 'gal' })
   const optHost = el('div')
@@ -169,19 +170,21 @@ for (const name of ORDER) {
   sync()
 }
 
+const GEAR = new Set(["headwear", "eyewear", "effect", "status", "accent"])
+
 function optionsTable(name) {
   const st = styles[name]
-  const variants = st.variants || {}
+  const variants = variantsOf(st)
   if (!Object.keys(variants).length) return el('p', { class: 'muted', text: 'This character has no options. The seed decides everything.' })
   const tbody = el('tbody')
   const seed = name === 'animal' ? 'zoo' : 'docs'
   for (const [key, list] of Object.entries(variants)) {
-    const def = st.defaults?.[key] ?? 'random'
+    const def = st.defaults?.[key] ?? (key === "accent" ? "auto" : GEAR.has(key) ? "none" : "random")
     const choices = el('div', { class: 'choices' })
     for (const v of list) {
       const isColor = typeof v === 'string' && /^#/.test(v)
       const label = isColor ? el('span', {}, el('i', { class: 'sw', style: `background:${v}` }), v) : el('span', { text: String(v) })
-      choices.append(el('div', { class: 'choice', html: createAvatar(st, { seed, size: 42, options: { [key]: v }, title: `${key}: ${v}` }) }, label))
+      choices.append(el('div', { class: 'choice', html: createAvatar(st, { seed, size: 42, options: key === "accent" ? { headwear: "beanie", eyewear: "round", status: "online", accent: v } : { [key]: v }, title: `${key}: ${v}` }) }, label))
     }
     tbody.append(el('tr', {}, el('td', { class: 'nw' }, el('code', { text: key })), el('td', { class: 'nw' }, el('code', { text: JSON.stringify(def) })), el('td', {}, choices)))
   }
@@ -233,7 +236,7 @@ if ('IntersectionObserver' in window) {
       mh.push(mount(box(big), st, { seed, mood: 'happy', alive: { intensity: 1.2 }, title: 'You' }))
       s.append(el('h4', { class: 'c', text: 'Ada Lovelace' }), el('div', { class: 'c muted', text: '@' + seed }))
       const pills = el('div', { class: 'c' }); s.append(pills)
-      for (const k of Object.keys(st.variants || {}).slice(0, 6)) pills.append(el('span', { class: 'pill', text: k }))
+      for (const k of Object.keys(variantsOf(st)).slice(0, 6)) pills.append(el('span', { class: 'pill', text: k }))
       const mm = el('div', { class: 'c' }); s.append(mm)
       for (const m of ['happy', 'love', 'wink', 'sleepy']) mm.append(el('button', { type: 'button', class: 'ghost sm', style: 'margin:2px', text: m, onclick: () => mh[mh.length - 1 - 0 + 0]?.emote(m) }))
       const me = mh.length
@@ -291,7 +294,7 @@ export const jelly = defineStyle({
   $('pStyle').value = styles.buddy ? 'buddy' : Object.keys(styles)[0]
   const optionControls = (name, values = {}) => {
     $('pOptions').innerHTML = ''
-    const v = styles[name].variants || {}
+    const v = variantsOf(styles[name])
     if (!Object.keys(v).length) return $('pOptions').append(el('p', { class: 'muted', text: 'No options: the seed decides.' }))
     for (const [key, list] of Object.entries(v)) {
       const sel = el('select', { 'data-key': key })

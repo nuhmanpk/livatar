@@ -58,7 +58,7 @@ export const memoji = defineStyle<MemojiOptions>({
       g('s', skin) + g('h', hairC, 0.4, 0.2) + g('o', shirt) +
       `<linearGradient id="${id}-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2735" stop-opacity=".92"/><stop offset=".6" stop-color="#3d5168" stop-opacity=".88"/><stop offset="1" stop-color="#8aa3b8" stop-opacity=".85"/></linearGradient>` +
       `<linearGradient id="${id}-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hairC}" stop-opacity=".75"/><stop offset="1" stop-color="${hairC}" stop-opacity="0"/></linearGradient>` +
-      `<clipPath id="${id}-c"><path d="${HEAD}"/></clipPath>`
+      `<clipPath id="${id}-hc"><path d="${HEAD}"/></clipPath>`
 
     // hair: `back` behind the head, `cap` clipped to the head, `top` over it
     let back = ''
@@ -109,7 +109,7 @@ export const memoji = defineStyle<MemojiOptions>({
         : beard === 'goatee'
           ? P('M43 72Q50 70 57 72Q57 81 50 83Q43 81 43 72Z', u('h'))
           : beard === 'stubble'
-            ? `<g clip-path="url(#${id}-c)">${P('M23 52C24 70 34 82 50 82C66 82 76 70 77 52C74 60 68 63 50 62C32 63 26 60 23 52Z', hairC, ' opacity=".22"')}</g>`
+            ? `<g clip-path="url(#${id}-hc)">${P('M23 52C24 70 34 82 50 82C66 82 76 70 77 52C74 60 68 63 50 62C32 63 26 60 23 52Z', hairC, ' opacity=".22"')}</g>`
             : ''
     const stache =
       beard === 'full' || beard === 'goatee'
@@ -160,7 +160,7 @@ export const memoji = defineStyle<MemojiOptions>({
       back +
       M(E(25, 51, 5, 7, u('s')) + E(25.5, 51.5, 2.4, 4, shade(skin, 0.82))) +
       `<path d="${HEAD}" fill="${u('s')}"/>` +
-      `<g clip-path="url(#${id}-c)">${cap}${E(50, 86, 30, 12, 'rgba(0,0,0,.08)')}</g>` +
+      `<g clip-path="url(#${id}-hc)">${cap}${E(50, 86, 30, 12, 'rgba(0,0,0,.08)')}</g>` +
       E(41, 31, 9, 4.6, '#fff', ' opacity=".22" transform="rotate(-18 41 31)"') +
       top +
       beardSvg +

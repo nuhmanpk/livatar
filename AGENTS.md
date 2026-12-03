@@ -25,4 +25,9 @@ const ai = assistant(h); ai.think(); await ai.stream(tokens)
 import { LivatarAssistant, LivatarMeet, LivatarLoader, LivatarForm } from 'livatar/components'  // ready-made React/Next components
 ```
 
-Rules: same seed → same avatar. Web component tag is `<live-avatar>`. Don't invent options; check llms-full.txt. Interactive avatars go in a `<button>` with an `aria-label`. Use `describe(config)` for alt text.
+```js
+import { useGear } from 'livatar'   // gear on every style: headwear, eyewear, effect, status, accent
+useGear(); mount(el, buddy, { seed: user.id, options: { headwear: 'crown', status: 'online' } })
+```
+
+Rules: same seed → same avatar. Gear defaults to 'none' and never changes a seeded avatar; code APIs (render, mountCode, LivatarCode, <live-avatar>) enable it automatically. Build pickers from `variantsOf(style)`, not `style.variants`. Web component tag is `<live-avatar>`. Don't invent options; check llms-full.txt. Interactive avatars go in a `<button>` with an `aria-label`. Use `describe(config)` for alt text.

@@ -80,7 +80,7 @@ function flip(e) {
   const x = e.clientX || innerWidth - 40, y = e.clientY || 30
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   document.startViewTransition(apply).ready.then(() =>
-    root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }),
+    root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 380, easing: 'cubic-bezier(.25,.8,.25,1)', pseudoElement: '::view-transition-new(root)' }),
   )
 }
 for (const b of document.querySelectorAll('#theme, [data-theme-toggle]')) {
@@ -107,7 +107,20 @@ if (nav) {
   burger.setAttribute('aria-label', 'Menu')
   burger.setAttribute('aria-controls', nav.id)
   burger.setAttribute('aria-expanded', 'false')
-  const set = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)) }
+  // phones: full-width sheet; wider screens: a compact dropdown under the burger
+  const place = () => {
+    if (innerWidth <= 760) { nav.style.left = nav.style.right = nav.style.width = ''; return }
+    const r = burger.getBoundingClientRect()
+    nav.style.left = 'auto'
+    nav.style.right = Math.max(12, innerWidth - r.right) + 'px'
+    nav.style.width = '260px'
+  }
+  const set = (open) => {
+    if (open) place()
+    else if (innerWidth > 760 && !document.documentElement.classList.contains('lv-compact')) nav.style.left = nav.style.right = nav.style.width = ''
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open))
+  }
+  addEventListener('resize', () => nav.classList.contains('open') && place(), { passive: true })
   burger.onclick = () => set(!nav.classList.contains('open'))
   nav.addEventListener('click', (e) => e.target.closest('a') && set(false))
   document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false))
@@ -126,7 +139,7 @@ if (nav) {
 /* ---------- press ripple + copy pop ---------- */
 document.addEventListener('pointerdown', (e) => {
   const b = e.target.closest?.('button, .lv-tap')
-  if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!b || b.matches('#theme, [data-theme-toggle]') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2
   const dot = Object.assign(document.createElement('span'), { className: 'lv-ripple' })
   Object.assign(dot.style, { width: d + 'px', height: d + 'px', left: e.clientX - r.left - d / 2 + 'px', top: e.clientY - r.top - d / 2 + 'px' })
@@ -164,27 +177,80 @@ new MutationObserver((ms) => {
   }
   // theme button: a living sun (light) / moon (dark) that reacts to you
   const skyCfg = (dark) => ({ style: 'planet', scale: dark ? 1.45 : 1.12, seed: dark ? 'night' : 'day', mood: dark ? 'sleepy' : 'happy', background: false, options: { kind: dark ? 'moon' : 'sun', satellite: false, stars: dark } })
+  // each click: a new expression, alternating spin, and a burst of sparks (sun) or stars (moon)
+  const SUN_MOODS = ['happy', 'laugh', 'starstruck', 'love', 'cool', 'wink', 'silly']
+  const MOON_MOODS = ['wink', 'smug', 'love', 'silly', 'sleepy', 'surprised', 'cool']
+  let clicks = 0
+  const burst = (b, dark) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const n = 10, color = dark ? '#c9d6ff' : '#ffc93c'
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i')
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.4, d = 22 + Math.random() * 16, z = 0.6 + Math.random() * 0.7
+      p.style.cssText = `position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;pointer-events:none;z-index:2;background:${color};` +
+        (dark ? 'clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)' : 'border-radius:2px')
+      b.append(p)
+      p.animate([
+        { transform: `translate(0,0) rotate(0) scale(${z})`, opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(${dark ? 180 : 90}deg) scale(0)`, opacity: 0 },
+      ], { duration: 420 + Math.random() * 160, easing: 'cubic-bezier(.15,.8,.3,1)' }).onfinish = () => p.remove()
+    }
+  }
   for (const b of document.querySelectorAll('#theme, [data-theme-toggle]')) {
     const slot = Object.assign(document.createElement('span'), { className: 'lv-sky' })
-    slot.style.cssText = 'display:block;width:38px;height:38px;line-height:0;transition:transform .5s cubic-bezier(.4,1.6,.4,1)'
-    Object.assign(b.style, { background: 'transparent', border: '0', width: '40px', height: '40px', padding: '0', overflow: 'visible' })
+    slot.style.cssText = 'display:block;width:38px;height:38px;line-height:0'
+    Object.assign(b.style, { background: 'transparent', border: '0', width: '40px', height: '40px', padding: '0', overflow: 'visible', position: 'relative' })
     b.innerHTML = ''
     b.append(slot)
-    let h = mountCode(slot, skyCfg(isDark()), { alive: { intensity: 1.5, pokeMood: 'surprised' } })
+    // no poke reflex: a click switches the theme straight away
+    const opts = { alive: { intensity: 1.5, poke: false } }
+    let h = mountCode(slot, skyCfg(isDark()), opts)
     b.addEventListener('pointerenter', () => h.emote(isDark() ? 'wink' : 'love', 900))
     new MutationObserver(() => {
       const dark = isDark()
       if (slot.dataset.dark === String(dark)) return
       slot.dataset.dark = String(dark)
-      slot.style.transform = 'rotate(-200deg) scale(.4)'
-      setTimeout(() => {
-        h.destroy()
-        h = mountCode(slot, skyCfg(dark), { alive: { intensity: 1.5 } })
-        h.emote('surprised', 600)
-        slot.style.transform = ''
-      }, 220)
+      const dir = clicks++ % 2 ? -1 : 1
+      // old face spins out on a ghost copy while the new one springs in, same instant
+      const ghost = slot.cloneNode(true)
+      ghost.style.cssText += ';position:absolute;inset:1px;pointer-events:none'
+      b.append(ghost)
+      ghost.animate([{ transform: 'rotate(0) scale(1)', opacity: 1 }, { transform: `rotate(${-140 * dir}deg) scale(.2)`, opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)' }).onfinish = () => ghost.remove()
+      h.destroy()
+      h = mountCode(slot, skyCfg(dark), opts)
+      slot.animate([
+        { transform: `rotate(${160 * dir}deg) scale(.2)`, opacity: 0 },
+        { transform: `rotate(${-12 * dir}deg) scale(1.18)`, opacity: 1, offset: 0.65 },
+        { transform: 'rotate(0) scale(1)' },
+      ], { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1)' })
+      const moods = dark ? MOON_MOODS : SUN_MOODS
+      h.emote(moods[clicks % moods.length], 900)
+      burst(b, dark)
     }).observe(root, { attributes: true, attributeFilter: ['data-lv-dark'] })
     slot.dataset.dark = String(isDark())
+  }
+
+  // characters button: a living notion-style face next to the theme toggle, opens the characters page
+  const themeBtn = document.querySelector('#theme')
+  if (themeBtn && !document.querySelector('.lv-chars')) {
+    const navHref = document.querySelector('header a[href*="characters"]')?.getAttribute('href')
+    const a = Object.assign(document.createElement('a'), { className: 'lv-chars lv-tap', href: navHref || new URL('./characters/', import.meta.url).href, title: 'Browse all characters' })
+    a.setAttribute('aria-label', 'Browse all characters')
+    // same footprint as the sun/moon theme button: 40px box, 38px face, centred (beats the icon row's 32–34px rule)
+    for (const [k, v] of [['width', '40px'], ['height', '40px'], ['display', 'grid'], ['place-items', 'center'], ['flex', 'none'], ['padding', '0'], ['line-height', '0'], ['background', 'transparent']]) a.style.setProperty(k, v, 'important')
+    a.style.transition = 'transform .3s cubic-bezier(.4,1.6,.4,1)'
+    // pages style their brand icons with `.nav-icons svg { width: 20px }`; keep the face full size
+    if (!document.getElementById('lv-chars-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'lv-chars-css', textContent: '.lv-chars svg{width:100%!important;height:100%!important}' }))
+    const face = document.createElement('span')
+    face.style.cssText = 'display:block;width:38px;height:38px;line-height:0;border-radius:50%;overflow:hidden;pointer-events:none'
+    a.append(face)
+    const icons = document.querySelector('#navIcons, header .nav-icons')
+    // first in the project icons, next to GitHub; the page fills that row with innerHTML, so put it back after each fill
+    const place = () => { if (icons && icons.firstChild !== a) icons.prepend(a) }
+    if (icons) { place(); new MutationObserver(place).observe(icons, { childList: true }) } else themeBtn.before(a)
+    const ch = mountCode(face, { style: 'notion', seed: Math.random().toString(36).slice(2), mood: 'happy' }, { alive: { intensity: 1.4, pokeMood: 'surprised' } })
+    a.addEventListener('pointerenter', () => { a.style.transform = 'scale(1.08)'; ch.emote('love', 900) })
+    a.addEventListener('pointerleave', () => { a.style.transform = '' })
   }
 
   const fav = document.querySelector('link[rel="icon"]')

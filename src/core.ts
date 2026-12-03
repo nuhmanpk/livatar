@@ -80,6 +80,8 @@ export interface AvatarStyle<O = Record<string, unknown>> {
   variants?: { [K in keyof O]?: readonly unknown[] }
   /** Default zoom (the `scale` option overrides it). Object-like styles use < 1 so they sit inside the circle. */
   scale?: number
+  /** Fine-tune where shared gear (headwear, eyewear, effects) sits: scale multiplier and y offset. */
+  gearFit?: { scale?: number; dy?: number }
   /** Return inner SVG markup for a 100×100 viewBox. */
   render(ctx: StyleContext<O>): string
 }
@@ -115,6 +117,18 @@ export interface AvatarOptions<O = Record<string, unknown>> {
   className?: string
   /** Style specific options. */
   options?: Partial<O>
+}
+
+/** Optional gear layer (headwear, eyewear, effects, status), installed by `useGear()` or by importing `styles`. */
+export interface GearHook {
+  /** Returns the character markup with gear added (or unchanged). */
+  draw(inner: string, options: Record<string, unknown>, fit?: { scale?: number; dy?: number }): string
+  badge(status: unknown, accent?: unknown): string
+}
+let gearHook: GearHook | undefined
+/** Install the gear layer. Called for you when you import `styles` or `useGear`. */
+export function setGearHook(h: GearHook | undefined): void {
+  gearHook = h
 }
 
 /** Identity helper that gives you type inference when authoring a style. */
@@ -172,7 +186,9 @@ export function createAvatar<O>(style: AvatarStyle<O>, opts: AvatarOptions<O> = 
     return colors[ci++ % colors.length]
   }
 
-  const id = 'lv' + h.toString(36)
+  // ids must differ whenever the drawing can differ, or two avatars on one page share gradients/clips
+  const look = opts.options || opts.colors || opts.background != null ? hash(JSON.stringify([opts.options ?? 0, opts.colors ?? 0, opts.background ?? 0])) : 0
+  const id = 'lv' + h.toString(36) + (look ? look.toString(36) : '')
   const options = { ...(style.defaults as O), ...(opts.options as O) } as O
   const mood: Mood = MOODS.includes(opts.mood as Mood) ? (opts.mood as Mood) : 'neutral'
   // second background stop is chosen before the style draws, so gradients don't shift the style's colors
@@ -192,7 +208,8 @@ export function createAvatar<O>(style: AvatarStyle<O>, opts: AvatarOptions<O> = 
     },
   }
 
-  const inner = style.render(ctx)
+  const drawn = style.render(ctx)
+  const inner = gearHook ? gearHook.draw(drawn, options as Record<string, unknown>, style.gearFit) : drawn
   const shape = opts.shape ?? 'circle'
   const radius = opts.radius != null && isFinite(opts.radius) ? Math.max(0, Math.min(50, opts.radius)) : shape === 'circle' ? 50 : shape === 'rounded' ? 22 : 0
   const shapeEl = (attrs: string) =>
@@ -230,7 +247,7 @@ export function createAvatar<O>(style: AvatarStyle<O>, opts: AvatarOptions<O> = 
     `<g clip-path="url(#${id}-c)">` +
     (bg !== 'none' ? `<rect width="100" height="100" fill="${fill}"/>` : '') +
     body +
-    `</g>${ring}</svg>`
+    `</g>${ring}${gearHook ? gearHook.badge((options as Record<string, unknown>).status, (options as Record<string, unknown>).accent) : ''}</svg>`
   )
 }
 

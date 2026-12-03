@@ -36,7 +36,7 @@ export const anime = defineStyle<AnimeOptions>({
 
     const defs =
       `<linearGradient id="${id}-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(iris, 0.55)}"/><stop offset=".55" stop-color="${iris}"/><stop offset="1" stop-color="${shade(iris, 1.45)}"/></linearGradient>` +
-      `<clipPath id="${id}-c"><path d="${HEAD}"/></clipPath>`
+      `<clipPath id="${id}-hc"><path d="${HEAD}"/></clipPath>`
 
     let back = ''
     let top = ''
@@ -90,7 +90,7 @@ export const anime = defineStyle<AnimeOptions>({
       back +
       M(E(26, 53, 3.6, 5.4, skin)) +
       `<path d="${HEAD}" fill="${skin}"/>` +
-      `<g clip-path="url(#${id}-c)">${E(50, 38, 26, 9, shade(skin, 0.88))}${P('M50 80C62 74 72 63 74 50L76 82Z', shade(skin, 0.9))}</g>` +
+      `<g clip-path="url(#${id}-hc)">${E(50, 38, 26, 9, shade(skin, 0.88))}${P('M50 80C62 74 72 63 74 50L76 82Z', shade(skin, 0.9))}</g>` +
       top +
       shine +
       `<g data-lv-depth=".6">` +

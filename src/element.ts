@@ -1,6 +1,7 @@
 import { createAvatar, type AvatarStyle, type Mood } from './core'
 import { alive, type AliveHandle } from './alive'
 import { resolve, type LivatarConfig } from './code'
+import { useGear } from './gear'
 import { palettes, type PaletteName } from './palettes'
 import { styles as builtin } from './registry'
 
@@ -44,6 +45,7 @@ export function defineElement(tag = 'live-avatar', styles: Record<string, Avatar
       if (this.isConnected) this.render()
     }
     private render() {
+      useGear()
       const a = (k: string) => this.getAttribute(k)
       const has = (k: string) => this.hasAttribute(k)
       let cfg: LivatarConfig = { style: 'blob' }

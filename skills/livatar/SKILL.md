@@ -77,4 +77,5 @@ import { LivatarAssistant, LivatarMeet, LivatarLoader } from 'livatar/components
 - Wrap interactive avatars/icons in a real `<button>` with an `aria-label`; use `describe(config)` for alt text.
 - Web component tag is `<live-avatar>` (not `<livatar-avatar>`).
 - `livatar/life` personalities: cheerful shy grumpy curious lazy playful calm (or `{ seed }`). Pet stats: hunger energy happiness xp level stage asleep.
+- Gear works on every style: `options.headwear`, `eyewear`, `effect`, `status`, `accent` (values in llms.txt). With `createAvatar`/`mount` call `useGear()` once; code APIs do it for you. Use `variantsOf(style)`, not `style.variants`, to build pickers.
 - Don't invent options. If unsure, fetch llms-full.txt.

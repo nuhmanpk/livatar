@@ -81,7 +81,7 @@
   <p>Pick a character and tweak it. You get a short <b>livatar code</b>: store it with the user, put it in a URL, and render it anywhere with <code>render(code)</code>. Links to this page that end in <code>#lv…</code> open straight into the builder.</p>
   <div class="live builder">
     <div class="preview">
-      <div class="big" id="bPreview"></div>
+      <div class="big-wrap"><div class="big" id="bPreview"></div><button class="ghost fs-btn" id="bFull" type="button" title="View full screen" aria-label="View full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
       <div class="sizes" id="bSizes"></div>
       <div class="btns" style="justify-content:center">
         <button class="ghost sm" type="button" data-act="talk">Talk</button>
@@ -280,7 +280,7 @@ addEventListener('offline', () => h.emote('sad')); addEventListener('online', ()
 
 <section id="characters-section" data-subnav>
   <h2 id="characters">Characters</h2>
-  <p>Every style (27 of them) shares one engine. Each style is a plain object you import by name (<code>import { animal } from 'livatar'</code>), and each has its own <code>options</code>. Every option accepts <code>'random'</code> (the default), which lets the seed decide. The option tables below are generated at runtime from <code>styles[name].variants</code>, so they are always in sync with the library.</p>
+  <p>Every style (57 of them) shares one engine. Each style is a plain object you import by name (<code>import { animal } from 'livatar'</code>), and each has its own <code>options</code>. Every option accepts <code>'random'</code> (the default), which lets the seed decide. The option tables below are generated at runtime from <code>variantsOf(styles[name])</code> (the style's own choices, extra colors and gear), so they are always in sync with the library.</p>
   <div id="charSections"></div>
 </section>
 
@@ -413,6 +413,14 @@ createAvatar(buddy, { seed: 'ada', colors: ['#ffadad', '#ffd6a5', '#caffbf'] })<
   <div class="live"><div class="palettes" id="palStrip"></div></div>
   <h3 id="flip-scale-rotate">Flip, scale, rotate</h3>
   <p><code>flip</code> mirrors the character and sets <code>data-lv-flip</code> on the root, so the live gaze is mirrored too and the avatar still looks at your pointer. <code>scale</code> zooms the character inside its frame (0.5…1.5), and <code>rotate</code> turns it (−180…180°). Both leave the background and border alone.</p>
+  <h3 id="gear">Gear: hats, glasses, effects, status</h3>
+  <p>Every style takes <code>headwear</code>, <code>eyewear</code>, <code>effect</code>, <code>status</code> and <code>accent</code>. Gear is placed from the character's own eyes, moves with the head, and tall hats shrink to stay inside the frame. It defaults to <code>'none'</code> and never uses the seed, so existing avatars and codes are unchanged. Code APIs turn it on for you; with <code>createAvatar</code>/<code>mount</code> and single style imports, call <code>useGear()</code> once.</p>
+<script type="text/plain" class="snip" data-lang="js">import { mount, memoji, useGear, variantsOf } from 'livatar'
+useGear()
+mount(el, memoji, { seed: 'ada', options: { headwear: 'wizard', eyewear: 'sun', effect: 'sparkles', status: 'online', accent: '#6c63ff' } })
+
+variantsOf(memoji).headwear // every choice, for pickers (use instead of style.variants)</script>
+  <p><b>headwear</b>: party crown beanie cap tophat wizard halo bow flower headphones santa cowboy tiara horns antenna chef graduation viking bunny cat propeller pirate bandana · <b>eyewear</b>: round square sun aviator heart star monocle visor 3d goggles mask cateye pixel · <b>effect</b>: sparkles hearts stars zzz notes confetti snow bubbles blush freckles bandaid moustache glow rainbow fire · <b>status</b>: online away busy offline verified star live new · <b>accent</b>: any CSS color.</p>
   <h3 id="size">Size &amp; fluid layout</h3>
   <p>Without <code>size</code> the SVG is <code>width="100%"</code>, so it fills its container: size the wrapper with CSS and it stays sharp at any resolution. Pass a number for pixels, or any CSS length (<code>'3rem'</code>).</p>
 <script type="text/plain" class="snip" data-lang="html"><div style="width: 48px"></div>   <!-- mount() into this: the avatar is 48px -->
@@ -602,7 +610,7 @@ const svg = render(user.avatar ?? 'buddy', { size: 40, title: user.name })</scri
   <h3 id="reduced-motion">Reduced motion</h3>
   <p>When the user prefers reduced motion, the engine halves the motion and drops idle wandering, breathing, bouncing, wobbling and squashing. Eyes still follow the pointer gently and still blink, so the avatar does not look broken. Pass <code>reducedMotion: 'ignore'</code> only if motion is the point of your UI.</p>
   <h3 id="offscreen">Offscreen pausing &amp; the shared loop</h3>
-  <p>Every avatar on the page is driven by <b>one</b> <code>requestAnimationFrame</code> loop and one set of global listeners. An <code>IntersectionObserver</code> marks avatars that are off screen, and the loop skips them. The loop stops entirely when the tab is hidden or no avatars remain. See <a href="#performance">Performance</a>.</p>
+  <p>Every avatar on the page is driven by <b>one</b> <code>requestAnimationFrame</code> loop and one set of global listeners. An <code>IntersectionObserver</code> marks avatars that are off screen, and the loop skips them. The loop stops entirely when the tab is hidden or no avatars remain. SMIL extras inside an avatar (sparkles, notes, gear effects) pause off screen and under reduced motion. See <a href="#performance">Performance</a>.</p>
 </section>
 
 <!-- ============================================================ -->

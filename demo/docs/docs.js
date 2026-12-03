@@ -3,8 +3,9 @@ import '../../dist/element.js'
 
 const {
   mount, mountCode, createAvatar, styles, palettes, MOODS, encode, decode, isCode,
-  randomConfig, alive, bindForm, bindInput, toImage, download, toDataUri,
+  randomConfig, alive, bindForm, bindInput, toImage, download, toDataUri, variantsOf, useGear,
 } = L
+useGear()
 
 const $ = (id) => document.getElementById(id)
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel))
@@ -171,7 +172,7 @@ const ABOUT = {
 }
 // The gallery must show every kind at least once: pick the option that defines "what it is" and cover all its values.
 const mainKey = (st) => {
-  const v = st.variants || {}
+  const v = variantsOf(st)
   const plain = (l) => l.every((x) => !(typeof x === 'string' && /^#/.test(x)))
   const pref = ['kind', 'species', 'age', 'type', 'shape', 'head'].find((k) => v[k] && plain(v[k]) && v[k].length > 1)
   if (pref) return pref
@@ -187,7 +188,7 @@ for (const name of ORDER) {
   host.append(
     el('h3', { id: 'ch-' + name, text: name }),
     el('p', {}, ABOUT[name] || ''),
-    makePre(`import { mount, ${name} } from 'livatar'\n\nmount(el, ${name}, { seed: 'ada'${Object.keys(st.variants || {})[0] ? `, options: { ${Object.keys(st.variants)[0]}: ${JSON.stringify(st.variants[Object.keys(st.variants)[0]][1])} }` : ''} })`, 'js'),
+    makePre(`import { mount, ${name} } from 'livatar'\n\nmount(el, ${name}, { seed: 'ada'${Object.keys(variantsOf(st))[0] ? `, options: { ${Object.keys(variantsOf(st))[0]}: ${JSON.stringify(variantsOf(st)[Object.keys(variantsOf(st))[0]][1])} }` : ''} })`, 'js'),
     el('div', { class: 'live' },
       el('div', { class: 'row end' }, el('label', { class: 'field' }, 'Gallery seed', seedIn),
         el('button', { type: 'button', class: 'ghost', title: 'Random seed', 'aria-label': 'Random seed', text: '🎲', onclick: () => { seedIn.value = Math.random().toString(36).slice(2, 8); draw() } })),
@@ -197,7 +198,7 @@ for (const name of ORDER) {
   let hs = []
   const draw = () => {
     hs.forEach((h) => h.destroy()); gal.innerHTML = ''
-    const mk = mainKey(st), vals = mk ? st.variants[mk] : []
+    const mk = mainKey(st), vals = mk ? variantsOf(st)[mk] : []
     hs = Array.from({ length: Math.max(8, vals.length) }, (_, i) => {
       const o = mk && i < vals.length ? { [mk]: vals[i] } : undefined
       return mount(box(gal), st, { seed: i ? `${seedIn.value}-${i}` : seedIn.value, options: o, title: `${name} ${o ? vals[i] : i ? seedIn.value + '-' + i : seedIn.value}` })
@@ -207,18 +208,20 @@ for (const name of ORDER) {
   lazy(gal, draw)
   lazy(optHost, () => optHost.append(optionsTable(name)))
 }
+const GEAR = new Set(["headwear", "eyewear", "effect", "status", "accent"])
+
 function optionsTable(name) {
   const st = styles[name]
-  const variants = st.variants || {}
+  const variants = variantsOf(st)
   const tbody = el('tbody')
   const seed = name === 'animal' ? 'zoo' : 'docs'
   for (const [key, list] of Object.entries(variants)) {
-    const def = st.defaults?.[key] ?? 'random'
+    const def = st.defaults?.[key] ?? (key === "accent" ? "auto" : GEAR.has(key) ? "none" : "random")
     const choices = el('div', { class: 'choices' })
     for (const v of list) {
       const isColor = typeof v === 'string' && /^#/.test(v)
       const label = isColor ? el('span', {}, el('i', { class: 'sw', style: `background:${v}` }), v) : el('span', { text: String(v) })
-      const svg = createAvatar(st, { seed, size: 42, options: { [key]: v }, title: `${key}: ${v}` })
+      const svg = createAvatar(st, { seed, size: 42, options: key === "accent" ? { headwear: "beanie", eyewear: "round", status: "online", accent: v } : { [key]: v }, title: `${key}: ${v}` })
       choices.append(el('div', { class: 'choice', html: svg }, label))
     }
     tbody.append(el('tr', {},
@@ -232,16 +235,19 @@ function optionsTable(name) {
 
 /* ---------------- builder (ported from the homepage) ---------------- */
 {
-  fill($('bStyle'), NAMES)
+  fill($('bStyle'), [...NAMES].sort((a, b) => a.localeCompare(b)))
   fill($('bMood'), MOODS)
   for (const p of Object.keys(palettes)) $('bPalette').append(el('option', { value: p, text: p }))
   const enc = (v) => JSON.stringify(v)
   const renderOptionControls = (styleName, values = {}) => {
     $('bOptions').innerHTML = ''
-    for (const [key, list] of Object.entries(styles[styleName].variants || {})) {
+    for (const [key, list] of Object.entries(variantsOf(styles[styleName]))) {
       const sel = el('select', { 'data-key': key })
-      fill(sel, ['"random"', ...list.map(enc)], ['random (from seed)', ...list.map((v) => String(v))])
-      if (key in values) sel.value = enc(values[key])
+      // gear never comes from the seed: its "unset" means none / auto
+      const unset = key === 'accent' ? 'auto' : GEAR.has(key) ? 'none' : 'random (from seed)'
+      fill(sel, ['"random"', ...list.filter((v) => v !== 'none').map(enc)], [unset, ...list.filter((v) => v !== 'none').map((v) => String(v))])
+      if (key in values && values[key] !== 'none') sel.value = enc(values[key])
+      if (!sel.value) sel.value = '"random"'
       sel.onchange = update
       $('bOptions').append(el('label', {}, key, sel))
     }
@@ -284,7 +290,13 @@ function optionsTable(name) {
     bHandle?.destroy(); sizeHandles.forEach((h) => h.destroy())
     bHandle = mountCode($('bPreview'), code, { alive: { intensity: 1.2 }, title: 'Your avatar' })
     $('bSizes').innerHTML = ''
-    sizeHandles = [24, 32, 48, 64].map((px) => mountCode(box($('bSizes'), px + 'px'), code))
+    sizeHandles = [24, 32, 48, 64, 96].map((px) => {
+      const cell = el('figure', { class: 'size' })
+      $('bSizes').append(cell)
+      const h = mountCode(box(cell, px + 'px'), code)
+      cell.append(el('figcaption', { text: px + 'px' }))
+      return h
+    })
     $('bCode').value = code
     setCode($('sHtml'), `<script type="module" src="https://unpkg.com/livatar/dist/element.js"></script>\n<live-avatar code="${code}" size="64"></live-avatar>`)
     setCode($('sJs'), `import { mountCode, render } from 'livatar'\n\nmountCode(el, '${code}')    // alive\nrender('${code}')            // '<svg …>' (SSR, <img>, email)`)
@@ -299,6 +311,31 @@ function optionsTable(name) {
   $('bDice').onclick = () => { $('bSeed').value = Math.random().toString(36).slice(2, 9); touched() }
   $('bShuffle').onclick = () => { started = true; const c = randomConfig($('bStyle').value); loadConfig({ ...c, mood: $('bMood').value }) }
   $('bPng').onclick = () => download(L.render(code), 'livatar.png')
+  // full screen: the live avatar at ~85% of the screen (Fullscreen API, or a full-window overlay on iPhone)
+  $('bFull').onclick = () => {
+    const opener = $('bFull')
+    const ov = el('div', { class: 'lv-fs', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Avatar, full screen' })
+    const stage = el('div', { class: 'stage' })
+    const close = el('button', { class: 'ghost close', type: 'button', 'aria-label': 'Close full screen', text: '×' })
+    ov.append(stage, close, el('p', { class: 'hint', text: 'Move your pointer, click to poke · Esc to close' }))
+    document.body.append(ov)
+    const h = mountCode(stage, code, { alive: { intensity: 1.3 }, title: 'Your avatar' })
+    let done = false
+    const end = () => {
+      if (done) return
+      done = true
+      h.destroy(); ov.remove()
+      removeEventListener('keydown', onKey); document.removeEventListener('fullscreenchange', onFs)
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
+      opener.focus()
+    }
+    const onKey = (e) => e.key === 'Escape' && end()
+    const onFs = () => { if (!document.fullscreenElement) end() }
+    addEventListener('keydown', onKey)
+    close.onclick = end
+    ov.requestFullscreen?.().then(() => document.addEventListener('fullscreenchange', onFs)).catch(() => {})
+    close.focus()
+  }
   $$('[data-act]').forEach((b) => (b.onclick = () => bHandle?.[b.dataset.act](b.dataset.act === 'talk' ? 1400 : undefined)))
   const flash = (btn, text) => { const t = btn.textContent; btn.textContent = text; setTimeout(() => (btn.textContent = t), 1200) }
   $('bCopy').onclick = async () => { if (await copyText(code)) flash($('bCopy'), 'Copied') }
@@ -310,7 +347,7 @@ function optionsTable(name) {
   }
   const fromHash = location.hash.slice(1)
   if (tryLoad(fromHash)) { started = true; requestAnimationFrame(() => $('builder').scrollIntoView()) }
-  else loadConfig({ style: 'animal', seed: 'nuhmanpk', mood: 'happy' })
+  else loadConfig({ style: 'clay', seed: 'nuhmanpk', mood: 'neutral' })
   // a code typed into the address bar later
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (isCode(h) && h !== code && tryLoad(h)) $('builder').scrollIntoView() })
 }
@@ -408,7 +445,7 @@ function optionsTable(name) {
   for (const p of Object.keys(palettes)) $('ePalette').append(el('option', { value: p, text: p }))
   const opts = (name, values = {}) => {
     $('eOptions').innerHTML = ''
-    for (const [key, list] of Object.entries(styles[name].variants || {})) {
+    for (const [key, list] of Object.entries(variantsOf(styles[name]))) {
       const sel = el('select', { 'data-key': key })
       fill(sel, ['"random"', ...list.map((v) => JSON.stringify(v))], ['random (from seed)', ...list.map(String)])
       if (key in values) sel.value = JSON.stringify(values[key])

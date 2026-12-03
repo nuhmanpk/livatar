@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+### New
+- **Gear for every style**: `headwear` (23 hats and headpieces), `eyewear` (13), `effect` (15: sparkles, hearts, zzz, snow, blush, freckles, moustache, glow, rainbow, fire…), `status` corner badges (online, away, busy, offline, verified, star, live, new) and `accent` color. Placement follows each style's own eyes, so a crown sits on a fruit as well as on a memoji. Styles can fine-tune with `gearFit`.
+- **More colors**: every color option (skin, hair, fur, eyes, clothes) gains extra choices in the pickers, and any hex works.
+- **`variantsOf(style)`**: every choice a style offers (its own, extra colors, gear). Use it instead of `style.variants` for pickers.
+- **`useGear()`**: turns gear on for `createAvatar`/`mount`. Code APIs (`render`, `mountCode`, `LivatarCode`, `<live-avatar>`) turn it on for you, so single-style bundles stay small.
+- Site header: a living notion character (new face each visit) next to GitHub that opens the characters page.
+
+### Performance
+- SMIL animations inside avatars (sparkles, floating notes, gear) pause when the avatar is off-screen or the user prefers reduced motion; before, they kept running in the background.
+- The animation loop no longer allocates per avatar per frame (gaze target, aim closure, frame list), so pages with hundreds of faces create less garbage.
+- Gear is opt-in for single-style bundles: `mount` + one style stays at ~34 KB.
+
+### Compatibility
+- Gear never reads the seeded random and defaults to `none`, and the extra colors are explicit-only, so every existing seed and code renders exactly as before.
+
+### Fixed
+- Avatars with the same seed but different options on one page (option previews, pickers) shared gradient and clip ids, so they all showed the first one's skin, hair and clothes colors. Ids now include the options.
+- Tall headwear (horns, ears, party and wizard hats) is shrunk or lowered to stay inside the frame.
+- `memoji`, `anime`, `sketch` and `retro` reused the frame's clip-path id for their head clip, so one SVG held two elements with the same id. The head shading now clips to the head as intended.
+
+### Tests
+- Render matrix: every style × every variant value × every mood is checked for balanced tags, leaked `NaN`/`undefined`, duplicate ids and out-of-range coordinates.
+
 ## 0.5.0
 
 ### New

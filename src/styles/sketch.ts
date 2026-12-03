@@ -108,7 +108,7 @@ export const sketch = defineStyle<SketchOptions>({
     const brows = mood === 'neutral' ? M(S('M36 41Q40 39 44.5 40.5', ink, 1.6)) : faceBrows(F, mood)
 
     return (
-      `<defs><clipPath id="${id}-c"><path d="${wobble(rand, HEAD, 0, true)}"/></clipPath></defs>` +
+      `<defs><clipPath id="${id}-hc"><path d="${wobble(rand, HEAD, 0, true)}"/></clipPath></defs>` +
       `<g data-lv-body="">` +
       `<g data-lv-depth=".12">` +
       line(SHOULDERS, 1.8, false, paper) +
@@ -117,7 +117,7 @@ export const sketch = defineStyle<SketchOptions>({
       `</g>` +
       `<g data-lv-depth=".45" data-lv-tilt="5">` +
       line(HEAD, 1.9, true, paper) +
-      `<g clip-path="url(#${id}-c)">${S(hatch, ink, 0.7, ' opacity=".35"')}</g>` +
+      `<g clip-path="url(#${id}-hc)">${S(hatch, ink, 0.7, ' opacity=".35"')}</g>` +
       M(S('M27.5 44Q22 47 26 56', ink, 1.4)) +
       hairSvg +
       `<g data-lv-depth=".6">` +

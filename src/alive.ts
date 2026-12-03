@@ -232,7 +232,10 @@ function bind() {
   bound = true
   const mq = matchMedia('(prefers-reduced-motion: reduce)')
   reduced = mq.matches
-  mq.addEventListener?.('change', (e) => (reduced = e.matches))
+  mq.addEventListener?.('change', (e) => {
+    reduced = e.matches
+    for (const i of instances) smil(i)
+  })
 
   addEventListener(
     'pointermove',
@@ -295,10 +298,20 @@ function bind() {
 
 const byTarget = new WeakMap<Element, Instance>()
 
+/** SMIL extras (sparkles, floating notes, gear) keep running off-screen unless paused; reduced motion pauses them too. */
+function smil(i: Instance) {
+  const svg = (i.target.matches('svg') ? i.target : i.target.querySelector('svg')) as SVGSVGElement | null
+  if (!svg?.pauseAnimations) return
+  const calm = reduced && i.o.reducedMotion === 'auto'
+  if (i.visible && !calm) svg.unpauseAnimations()
+  else svg.pauseAnimations()
+}
+
 /** In view: animate and track the pointer. Out of view: reset to a constant rest pose and free the GPU layers. */
 function setVisible(i: Instance, v: boolean) {
   if (i.visible === v) return
   i.visible = v
+  smil(i)
   if (v) rectsDirty = true
   else for (const p of i.parts) if (p.last) p.el.style.transform = p.last = ''
   if (!v) {
@@ -334,6 +347,10 @@ const f = (v: number) => Math.round(v * 10) / 10
 const fs = (v: number) => Math.round(v * 250) / 250
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
+const frameList: Instance[] = []
+/** Reused every step: behaviors get it synchronously and must not keep it. */
+const target = { x: 0, y: 0 }
+
 function frame(t: number) {
   raf = 0
   const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000))
@@ -354,7 +371,8 @@ function frame(t: number) {
   // then continue from there next frame. Hundreds of faces then degrade to a lower per-avatar
   // update rate instead of freezing the page.
   budget = dt > 0.024 ? Math.max(2, budget * 0.8) : Math.min(8, budget + 0.25)
-  const list: Instance[] = []
+  const list = frameList
+  list.length = 0
   for (const i of instances) if (i.visible && i.rect) list.push(i)
   const len = list.length
   const t0 = now()
@@ -372,6 +390,13 @@ function frame(t: number) {
   schedule()
 }
 
+function aim(r: DOMRect, range: number, px: number, py: number) {
+  const dx = px - (r.left + r.width / 2)
+  const dy = py - (r.top + r.height / 2)
+  target.x = (dx / (Math.abs(dx) + range)) * 1.3
+  target.y = (dy / (Math.abs(dy) + range)) * 1.3
+}
+
 function step(
   i: Instance,
   r: DOMRect,
@@ -383,14 +408,8 @@ function step(
   const { o, s } = i
   const calm = reduced && o.reducedMotion === 'auto'
   const k = o.intensity * (calm ? 0.5 : 1)
-  const target = { x: 0, y: 0 }
+  target.x = target.y = 0
   const range = o.range ?? Math.max(160, r.width * 1.5)
-  const aim = (px: number, py: number) => {
-    const dx = px - (r.left + r.width / 2)
-    const dy = py - (r.top + r.height / 2)
-    target.x = (dx / (Math.abs(dx) + range)) * 1.3
-    target.y = (dy / (Math.abs(dy) + range)) * 1.3
-  }
 
   // timed mood reactions and dozing off
   if (s.moodUntil && t >= s.moodUntil) {
@@ -417,8 +436,8 @@ function step(
   } else if (t < s.overrideUntil) {
     target.x = s.ox
     target.y = s.oy
-  } else if (o.focus && caret) aim(caret.x, caret.y)
-  else if (o.track && t - pointer.at < o.idleAfter) aim(pointer.x, pointer.y)
+  } else if (o.focus && caret) aim(r, range, caret.x, caret.y)
+  else if (o.track && t - pointer.at < o.idleAfter) aim(r, range, pointer.x, pointer.y)
   else if (o.idle && !calm) {
     target.x = Math.sin(t / 1900 + s.phase) * 0.55 + Math.sin(t / 830 + s.phase * 3) * 0.15
     target.y = Math.sin(t / 2700 + s.phase * 2) * 0.3
@@ -537,6 +556,7 @@ export function alive(target: Element | null | undefined, options: AliveOptions 
     el.style.transformOrigin = p.body ? '50% 100%' : p.mouth ? '50% 0%' : '50% 50%'
     parts.push(p)
   })
+  smil(inst)
   }
   const svg0 = target.matches('svg') ? target : target.querySelector('svg')
   const mood0 = (svg0?.getAttribute('data-lv-mood') || 'neutral') as Mood

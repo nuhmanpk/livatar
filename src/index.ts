@@ -68,6 +68,8 @@ export { doodle, type DoodleOptions } from './doodle'
 export { faceEyes, faceBrows, faceMouth, faceExtras, heart, type FaceSpec } from './face'
 export { palettes, type PaletteName } from './palettes'
 export { styles } from './registry'
+export { variantsOf } from './gear-lists'
+export { useGear, GEAR_VARIANTS, HEADWEAR, EYEWEAR, EFFECT, STATUS, type GearOptions, type Headwear, type Eyewear, type Effect, type Status } from './gear'
 export { blob, buddy, bot, pixel, animal, monster, ghost, emoji, initials, food, plant, dino, alien, planet, clay, memoji, ui, device, fruit, drink, vehicle, tech, money, home, office, dev, human, ai, weather, sport, music, sea, bug, magic, party, season, tool, anime, notion, chibi, flat, lowpoly, sketch, retro, toon, bean, hero, fantasy, pirate, job, creature, spooky, kid, critter, mascot, scifi, myth }
 export { describe } from './describe'
 export type { BlobOptions } from './styles/blob'

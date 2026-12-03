@@ -2,21 +2,22 @@
 
 Planned work and ideas, roughly in priority order. Want to help? Pick an item, open an issue to say you're on it, then send a PR. New characters: use **Request a new character** on the [homepage](https://nuhmanpk.github.io/livatar/#characters).
 
-## 1. Ship what's built
+## 1. 0.6.0: quality release
 
-- [ ] Bump the version (minor: 11 new styles, 540+ icons, agent skill, `livatar/life`, `livatar/components`) and write the changelog
-- [ ] Publish to npm (the Components page previews and `livatar/life` / `livatar/components` imports need it)
-- [ ] Click through all 34 components and 5 examples on desktop and phone
-- [ ] Test mobile features on real iOS and Android devices: tilt, shake, face-down, swipe, long-press, battery
+- [x] Render matrix test: every style × variant × mood (valid tags, no NaN/undefined, unique ids, coordinates in range)
+- [ ] Move copied face and drawing helpers out of the style files into one shared module
+- [ ] Size budget check in CI (fail if core grows past a limit)
+- [ ] Reduced-motion and a11y pass on `livatar/components`
+- [ ] Pause off-screen avatars automatically (IntersectionObserver)
+- [ ] Split `src/components.ts` (2,300 lines) by area
 - [ ] Pin Node >= 20 for development (`engines` / `.nvmrc`); Node 16 breaks tsup
+- [ ] Test mobile features on real iOS and Android devices: tilt, shake, face-down, swipe, long-press, battery
 
 ## 2. Loose ends
 
 - [ ] **Hosted image URLs**: a Cloudflare Worker running `avatarHandler` from `livatar/server`, so `https://<host>/<code>.svg` returns an image. Add a "Copy image URL" button in the builder, plus a share page at `/#lv…` on GitHub Pages
 - [ ] Icons: in dark mode, lighten very dark brand colors (Goodreads and similar) automatically
-- [ ] Move the face and drawing helpers that are copied in each new style file (`ui`, `device`, `fruit`, `drink`, `vehicle`, `tech`, `money`, `home`, `office`, `dev`) into one shared module
 - [ ] `human`: give curly and coily hair the same strand detail as other hair; fit the dress straps to the sloped shoulders
-- [ ] Tests: render every style × kind × mood, and check for valid SVG with nothing drawn outside the frame
 - [ ] Icons page: merge the "AI agent prompt" tab and the "Copy for AI agents" button
 - [ ] Site size: about 26k hosted icon files (119 MB). Host the common variants and generate the rest on demand
 
@@ -72,7 +73,6 @@ Planned work and ideas, roughly in priority order. Want to help? Pick an item, o
 - [ ] Reduced-motion and screen-reader audit for every component (WCAG AA)
 - [ ] Storybook with every component and mood
 - [ ] Visual regression tests (screenshot diff per style)
-- [ ] Size budget check in CI (fail if core grows past a limit)
 - [ ] Framework starters: Next.js, Astro, Nuxt, SvelteKit templates
 - [ ] Chrome extension: replace missing avatars on GitHub, Slack and Gmail with livatars
 

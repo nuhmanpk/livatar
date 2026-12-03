@@ -15,6 +15,8 @@
 import { createAvatar, MOODS, type AvatarOptions, type AvatarStyle, type Mood } from './core'
 import { palettes, type PaletteName } from './palettes'
 import { styles as builtin } from './registry'
+import { useGear } from './gear'
+import { GEAR_VARIANTS, variantsOf } from './gear-lists'
 
 export interface LivatarConfig {
   /** Style name, e.g. 'buddy'. */
@@ -118,11 +120,11 @@ export function encode(cfg: LivatarConfig, registry: Record<string, AvatarStyle<
   if (flags & 16) b.push(pal)
   if (flags & 32) str(cfg.colors!.join(','))
   if (flags & 128) {
-    const keys = Object.keys(style?.variants ?? {})
+    const keys = Object.keys(style ? variantsOf(style) : {})
     b.push(opts.length)
     for (const [k, v] of opts) {
       const ki = k[0] === '$' ? -1 : keys.indexOf(k)
-      const vi = ki < 0 ? -1 : (style!.variants![k] as unknown[]).indexOf(v)
+      const vi = ki < 0 ? -1 : (variantsOf(style!)[k] as unknown[]).indexOf(v)
       if (ki >= 0 && ki < 255 && vi >= 0 && vi < 253) b.push(ki, vi)
       else {
         // escape: key name + typed raw value
@@ -173,7 +175,7 @@ export function decode(code: string, registry: Record<string, AvatarStyle<any>> 
   if (f & 16) cfg.palette = Object.keys(palettes)[byte()] as PaletteName
   if (f & 32) cfg.colors = str().split(',')
   if (f & 128) {
-    const variants = registry[name]?.variants ?? {}
+    const variants = registry[name] ? variantsOf(registry[name]) : {}
     const keys = Object.keys(variants)
     const options: Record<string, unknown> = {}
     for (let n = byte(); n > 0; n--) {
@@ -202,6 +204,7 @@ export function resolve(
   input: string | LivatarConfig,
   registry: Record<string, AvatarStyle<any>> = builtin,
 ): { style: AvatarStyle<any>; options: AvatarOptions<any> } {
+  useGear()
   // a string is either a code or a plain style name ('buddy')
   const cfg = typeof input === 'string' ? (isCode(input) ? decode(input, registry) : { style: input }) : input
   const style = registry[cfg.style]
@@ -227,7 +230,7 @@ export function randomConfig(style?: string, registry: Record<string, AvatarStyl
   const names = Object.keys(registry)
   const name = style ?? names[Math.floor(Math.random() * names.length)]
   const options: Record<string, unknown> = {}
-  for (const [k, list] of Object.entries(registry[name]?.variants ?? {}) as [string, unknown[]][])
-    if (list?.length) options[k] = list[Math.floor(Math.random() * list.length)]
+  for (const [k, list] of Object.entries(registry[name] ? variantsOf(registry[name]) : {}) as [string, unknown[]][])
+    if (list?.length && (!(k in GEAR_VARIANTS) || Math.random() < 0.25)) options[k] = list[Math.floor(Math.random() * list.length)]
   return { style: name, seed: Math.random().toString(36).slice(2, 10), options }
 }

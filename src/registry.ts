@@ -57,8 +57,10 @@ import { mascot } from './styles/mascot'
 import { scifi } from './styles/scifi'
 import { myth } from './styles/myth'
 
+const builtins: Record<string, AvatarStyle<any>> = { blob, buddy, bot, pixel, animal, monster, ghost, emoji, initials, food, plant, dino, alien, planet, clay, memoji, ui, device, fruit, drink, vehicle, tech, money, home, office, dev, human, ai, weather, sport, music, sea, bug, magic, party, season, tool, anime, notion, chibi, flat, lowpoly, sketch, retro, toon, bean, hero, fantasy, pirate, job, creature, spooky, kid, critter, mascot, scifi, myth }
+
 /**
  * All built-in styles keyed by name. Importing this pulls every style into
  * your bundle. The key order is part of the livatar code format: append only.
  */
-export const styles: Record<string, AvatarStyle<any>> = { blob, buddy, bot, pixel, animal, monster, ghost, emoji, initials, food, plant, dino, alien, planet, clay, memoji, ui, device, fruit, drink, vehicle, tech, money, home, office, dev, human, ai, weather, sport, music, sea, bug, magic, party, season, tool, anime, notion, chibi, flat, lowpoly, sketch, retro, toon, bean, hero, fantasy, pirate, job, creature, spooky, kid, critter, mascot, scifi, myth }
+export const styles: Record<string, AvatarStyle<any>> = builtins

@@ -4,7 +4,7 @@ import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createSSRApp, h } from 'vue'
 import { renderToString as vueToString } from 'vue/server-renderer'
-import { createAvatar, encode, decode, render, randomConfig, styles, buddy, animal, bindForm, bindInput, toImage } from '../dist/index.js'
+import { createAvatar, encode, decode, render, randomConfig, styles, variantsOf, buddy, animal, bindForm, bindInput, toImage } from '../dist/index.js'
 import { Livatar, LivatarCode } from '../dist/react.js'
 import { Livatar as VLivatar, LivatarCode as VLivatarCode } from '../dist/vue.js'
 import { livatar, livatarCode } from '../dist/action.js'
@@ -33,7 +33,7 @@ test('randomConfig picks real variant values', () => {
   for (let i = 0; i < 20; i++) {
     const cfg = randomConfig()
     assert.ok(styles[cfg.style])
-    for (const [k, v] of Object.entries(cfg.options)) assert.ok(styles[cfg.style].variants[k].includes(v))
+    for (const [k, v] of Object.entries(cfg.options)) assert.ok(variantsOf(styles[cfg.style])[k].includes(v))
     assert.equal(render(decode(encode(cfg))), render(cfg))
   }
   assert.equal(randomConfig('ghost').style, 'ghost')
