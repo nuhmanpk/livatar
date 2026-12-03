@@ -17,6 +17,7 @@ const css = `
 .lv-theme .stars path{opacity:0;transform-origin:center;transform-box:fill-box;transition:opacity .3s .25s,transform .5s .25s cubic-bezier(.5,1.8,.4,1);transform:scale(0)}
 :root[data-lv-dark] .lv-theme .stars path{opacity:1;transform:scale(1)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+header .lv-menu.lv-init,header .lv-menu.lv-init *{transition:none!important}
 .lv-burger{display:none;width:38px;height:38px;padding:0;place-items:center;border-radius:12px;background:var(--card,#fff);color:var(--fg,#1f1a2e);border:1px solid var(--line,#ece6dc);cursor:pointer;flex:none}
 .lv-burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.6,1.6,.4,1),opacity .2s}
 .lv-burger i{display:grid;gap:4px}
@@ -101,7 +102,10 @@ document.addEventListener('click', (e) => {
 /* ---------- hamburger ---------- */
 const nav = document.querySelector('header nav')
 if (nav) {
-  nav.classList.add('lv-menu')
+  // first paint as a closed menu without animating there, then reveal
+  nav.classList.add('lv-menu', 'lv-init')
+  document.documentElement.classList.add('lv-ui')
+  requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('lv-init')))
   nav.id ||= 'lv-site-menu'
   const burger = Object.assign(document.createElement('button'), { type: 'button', className: 'lv-burger', innerHTML: '<i><span></span><span></span><span></span></i>' })
   burger.setAttribute('aria-label', 'Menu')
@@ -129,9 +133,15 @@ if (nav) {
   // switch to the burger menu as soon as the links would overflow (more header buttons, long labels, zoom…)
   const fit = () => {
     const root = document.documentElement
+    // measuring means briefly dropping compact mode: do it with transitions off, or the closed menu fades in and out
+    nav.classList.add('lv-init')
+    const was = root.classList.contains('lv-compact')
     root.classList.remove('lv-compact')
-    if (innerWidth > 760 && nav.scrollWidth > nav.clientWidth + 1) root.classList.add('lv-compact')
-    else set(false)
+    const compact = innerWidth > 760 && nav.scrollWidth > nav.clientWidth + 1
+    root.classList.toggle('lv-compact', compact)
+    if (!compact || !was) set(false)
+    nav.offsetWidth // apply the final state before transitions come back
+    requestAnimationFrame(() => nav.classList.remove('lv-init'))
   }
   addEventListener('resize', fit); new ResizeObserver(fit).observe(nav.closest('header') ?? nav); fit()
 }

@@ -51,6 +51,26 @@ await writeFile(`${out}/components/variants.js`, shift(await readFile(r('demo/co
 await writeFile(`${out}/characters/characters.js`, shift(await readFile(r('demo/characters/characters.js'), 'utf8')))
 await page('demo/readme/index.html', 'readme')
 await writeFile(`${out}/readme/engine.js`, shift(await readFile(r('demo/readme/engine.js'), 'utf8')))
+await writeFile(`${out}/readme/profile.js`, shift(await readFile(r('demo/readme/profile.js'), 'utf8')))
+
+// permanent README scene files: every studio template, in auto/light/dark, plus the same scene with every
+// character in one style. URLs never change: /scenes/<template>[-light|-dark].svg, /scenes/<template>--<style>.svg
+{
+  const { renderScene, PRESETS, PRESET_GROUPS, SCENE_STYLES, sceneSlug } = await import('../demo/readme/engine.js')
+  await mkdir(`${out}/scenes`, { recursive: true })
+  const index = []
+  let files = 0, bytes = 0
+  const put = async (name, svg) => { await writeFile(`${out}/scenes/${name}.svg`, svg); files++; bytes += svg.length }
+  for (const [group, names] of Object.entries(PRESET_GROUPS)) for (const title of names) {
+    const scene = PRESETS[title], slug = sceneSlug(title)
+    await put(slug, renderScene(scene))
+    for (const theme of ['light', 'dark']) await put(`${slug}-${theme}`, renderScene({ ...scene, theme }))
+    for (const style of SCENE_STYLES) await put(`${slug}--${style}`, renderScene({ ...scene, cast: scene.cast.map((c) => ({ ...c, style, options: undefined })) }))
+    index.push({ title, group, slug })
+  }
+  await writeFile(`${out}/scenes/index.json`, JSON.stringify({ styles: SCENE_STYLES, themes: ['auto', 'light', 'dark'], scenes: index }, null, 1))
+  console.log(`scenes: ${files} files, ${(bytes / 1048576).toFixed(1)} MB`)
+}
 for (const extra of ['docs/docs.css', 'docs/docs.js']) if (existsSync(r(`demo/${extra}`))) await writeFile(`${out}/${extra}`, shift(await readFile(r(`demo/${extra}`), 'utf8')))
 
 // hosted icon files: every icon × animation × tile (brand color, looping)

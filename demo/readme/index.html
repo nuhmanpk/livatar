@@ -33,11 +33,16 @@
   .who { display: grid; grid-template-columns: 34px 1fr 1fr 1fr auto; gap: 6px; align-items: center }
   .lnk { display: grid; grid-template-columns: 28px 1fr 1fr 96px auto; gap: 6px; align-items: center }
   .lnk img { width: 24px; height: 24px }
+  .stt { display: grid; grid-template-columns: 96px 90px 1fr 34px auto; gap: 6px; align-items: center }
+  .stt input[type=color] { width: 34px; height: 34px; padding: 2px }
+  @media (max-width: 480px) { .stt { grid-template-columns: 1fr 1fr 34px auto } .stt [data-k=label] { grid-column: 1 / 3 } }
   .presets .grp { flex-basis: 100%; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 4px }
   .who .kind { grid-column: 2 / 5 }
   .who img { width: 34px; height: 34px; border-radius: 50% }
-  .beat { display: grid; grid-template-columns: 58px 58px 1fr 1fr; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; position: relative }
+  .beat { display: grid; grid-template-columns: 76px 76px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; position: relative }
   .beat .wide { grid-column: 1 / -1 }
+  .beat input[type=number] { padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600 }
+  @media (max-width: 420px) { .beat { grid-template-columns: 1fr 1fr } }
   .x { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 16px; padding: 4px 6px }
   .beat .x { position: absolute; top: 2px; right: 2px }
   .presets { display: flex; flex-wrap: wrap; gap: 6px }
@@ -54,6 +59,51 @@
   .studio button:hover { border-color: var(--accent) }
   .studio button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--soft) }
   .studio .x { border: 0; background: none; padding: 4px 6px }
+  .modes { margin: 0 0 18px }
+  .modes button { font-size: 15px; font-weight: 700; padding: 9px 16px }
+  .ghrow { display: flex; gap: 8px }
+  .ghrow input { flex: 1 }
+  .linkish { border: 0 !important; background: none !important; padding: 0 !important; color: var(--link) !important; text-decoration: underline; font-size: inherit !important; font-weight: 600 }
+  .charpick, .cardpick { display: flex; flex-wrap: wrap; gap: 6px }
+  .charpick button { padding: 3px !important; border-radius: 50% !important; width: 44px; height: 44px }
+  .charpick img { width: 100%; height: 100%; display: block; border-radius: 50% }
+  .bgtoggle { display: inline-flex !important; align-items: center; gap: 8px; padding: 5px 12px 5px 5px !important; border-radius: 99px !important }
+  .bgtoggle .knob { width: 40px; height: 24px; border-radius: 99px; background: #e9e4f5; position: relative; transition: background .25s; flex: none }
+  .bgtoggle .knob::after { content: '☀️'; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; place-items: center; font-size: 11px; transition: transform .3s cubic-bezier(.4,1.5,.5,1) }
+  .bgtoggle[aria-checked="true"] .knob { background: #0d1117 }
+  .bgtoggle[aria-checked="true"] .knob::after { content: '🌙'; transform: translateX(16px); background: #30363d }
+  .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px }
+  .tpls button { text-align: left; display: grid; gap: 1px; padding: 8px 10px !important }
+  .tpls b { font-size: 14px }
+  .tpls span { font-size: 11.5px; color: var(--muted); font-weight: 500 }
+  .cardpick label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px; cursor: pointer }
+  .cardpick input { width: auto }
+  .acc-row { display: flex; gap: 6px; align-items: center }
+  .acc-row input[type=color] { width: 40px; height: 34px; flex: none }
+  .swatches { display: flex; gap: 4px; flex-wrap: wrap }
+  .swatches button { width: 20px; height: 20px; padding: 0 !important; border-radius: 50% !important; border: 2px solid var(--card) !important; box-shadow: 0 0 0 1px var(--line) !important }
+  .kit { display: grid !important; gap: 12px; place-items: stretch !important; align-content: start }
+  .kit .pair { display: flex; gap: 2%; justify-content: center }
+  .kit figure { margin: 0; position: relative; display: grid; gap: 6px }
+  .kit figure img { width: 100%; display: block }
+  .kit .pair figure { width: 49% }
+  .kit figcaption { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted) }
+  .kit figcaption b { margin-right: auto; color: var(--fg) }
+  .kit.dark figcaption { color: #8b949e }
+  .kit.dark figcaption b { color: #f0f6fc }
+  .kit.light figcaption { color: #59636e }
+  .kit.light figcaption b { color: #1f2328 }
+  .kit figcaption button { padding: 3px 9px !important; font-size: 12px !important }
+  .perm .row2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 }
+  .perm .row2 select { width: auto }
+  .perm pre { margin: 6px 0 0 }
+  .manual summary { cursor: pointer; font-weight: 700; font-size: 14px }
+  .manual[open] { display: grid; gap: 8px }
+  .manual textarea { font-size: 12.5px }
+  .steps { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px }
+  .steps summary { font-weight: 700; cursor: pointer }
+  .steps ol { margin: 8px 0 0 }
+  @media (max-width: 560px) { .kit .pair { flex-direction: column; gap: 12px } .kit .pair figure { width: 100% } .fields { grid-template-columns: 1fr } }
   .studio .primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 700 }
 </style>
 </head>
@@ -78,7 +128,114 @@
 
 <main>
   <h1>README studio</h1>
-  <p class="lead">Put living characters in your GitHub README. Pick a cast, script what happens (a cursor tour, speech bubbles, mood changes, pokes, naps), then download one SVG file. Everything moves with CSS only, so it works on GitHub, npm and anywhere images are allowed. Nothing to install.</p>
+  <p class="lead">Put living characters in your GitHub README. Type your GitHub username to get a full animated profile README, or script your own scene with a cast, speech bubbles and moods. Everything moves with CSS only, so it works on GitHub, npm and anywhere images are allowed. Nothing to install.</p>
+
+  <div class="tabs modes" role="tablist" aria-label="Studio mode">
+    <button type="button" role="tab" id="tabProfile" aria-controls="profileTab" aria-selected="true">👤 Profile README kit</button>
+    <button type="button" role="tab" id="tabScene" aria-controls="sceneTab" aria-selected="false">🎬 Scene studio</button>
+  </div>
+
+  <section id="profileTab" role="tabpanel" aria-labelledby="tabProfile">
+    <div class="studio">
+      <div class="panel">
+        <h2>1 · Your GitHub</h2>
+        <form class="ghrow" id="ghForm">
+          <input id="ghUser" placeholder="GitHub username, e.g. nuhmanpk" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub username" />
+          <button type="submit" class="primary" id="ghLoad">Load</button>
+        </form>
+        <p class="hint" id="ghStatus">Your public profile, repos and languages load straight into the cards.</p>
+        <details class="manual" id="pManual">
+          <summary>Enter details manually</summary>
+          <p class="hint">Use this if GitHub limits lookups (about 60 an hour), or to tweak any number.</p>
+          <div class="fields">
+            <label>Username <input data-m="login" /></label>
+            <label>Name <input data-m="name" /></label>
+            <label>Location <input data-m="location" /></label>
+            <label>Company <input data-m="company" /></label>
+            <label>Website <input data-m="blog" /></label>
+            <label>X / Twitter <input data-m="twitter" /></label>
+            <label>Stars <input data-m="stars" type="number" min="0" /></label>
+            <label>Repos <input data-m="publicRepos" type="number" min="0" /></label>
+            <label>Followers <input data-m="followers" type="number" min="0" /></label>
+            <label>Following <input data-m="following" type="number" min="0" /></label>
+            <label>Forks <input data-m="forks" type="number" min="0" /></label>
+            <label>On GitHub since <input data-m="since" type="number" min="2008" max="2100" placeholder="2018" /></label>
+            <label class="wide">Languages (name weight, …) <input data-m="langsText" placeholder="TypeScript 40, Python 25, Go 10" /></label>
+            <label class="wide">Top repos, one per line: name | description | language | stars | forks <textarea data-m="reposText" rows="4" placeholder="livatar | Animated SVG avatars | TypeScript | 120 | 8"></textarea></label>
+          </div>
+          <button type="button" class="linkish" id="ghDemo">Fill with demo data</button>
+        </details>
+
+        <h2>2 · Your character</h2>
+        <div class="fields">
+          <label>Style <select id="pStyle"></select></label>
+          <label>Mood <select id="pMood"></select></label>
+          <label class="wide" id="pKindWrap" hidden>Kind <select id="pKind"></select></label>
+          <label>Seed <input id="pSeed" placeholder="your username" /></label>
+          <label>Repo characters <select id="pRepoStyle"></select></label>
+        </div>
+        <div class="charpick" id="pPick" aria-label="Quick style picks"></div>
+
+        <h2>3 · Look</h2>
+        <div class="fields">
+          <label>Theme <select id="pTheme"><option value="auto">Auto (follows GitHub)</option><option value="light">Light</option><option value="dark">Dark</option><option value="transparent">Transparent</option></select></label>
+          <label>Accent <span class="acc-row"><input id="pAccent" type="color" value="#7f5af0" aria-label="Accent colour" /><span class="swatches" id="pSwatches"></span></span></label>
+          <label>Width <select id="pWidth"><option value="840">840 (README)</option><option value="1000">1000 (wide)</option><option value="720">720 (narrow)</option><option value="480">480 (mobile)</option></select></label>
+          <label class="check"><input id="pHalf" type="checkbox" checked /> Stats + languages side by side</label>
+        </div>
+
+        <h2>4 · Words</h2>
+        <div class="fields">
+          <label class="wide">Greeting <input id="pGreeting" placeholder="Hi, I'm {name} 👋" /></label>
+          <label class="wide">Typed roles (comma separated) <input id="pRoles" placeholder="Full-stack developer, Open source fan" /></label>
+          <label class="wide">Bio <input id="pBio" placeholder="from your GitHub profile" /></label>
+          <label class="wide">Socials line <input id="pSocialsLine" placeholder="Say hi anywhere! 👋" /></label>
+          <label class="wide">More social buttons <input id="pExtra" placeholder="linkedin, youtube, discord, devdotto…" list="iconNames" /></label>
+        </div>
+
+        <h2>5 · Cards</h2>
+        <div class="cardpick" id="pCards"></div>
+        <div class="fields">
+          <label>Top repos <select id="pRepoCount"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label>
+          <label>Languages shown <select id="pLangCount"><option>4</option><option selected>6</option><option>8</option></select></label>
+          <label class="check"><input id="pForks" type="checkbox" /> Include forks</label>
+          <label class="check"><input id="pLangIcons" type="checkbox" checked /> Language logos</label>
+          <label class="wide">Hide repos (comma separated) <input id="pHide" placeholder="dotfiles, test-repo" /></label>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="tools">
+          <button type="button" class="primary" id="pAll">⬇ Download all SVGs</button>
+          <button type="button" id="pCopyMd">Copy README.md</button>
+          <button type="button" id="pShare">Copy link to this kit</button>
+          <button type="button" class="bgtoggle" id="pBg" role="switch" aria-checked="false" title="Preview on GitHub light / dark"><span class="knob" aria-hidden="true"></span><span class="lbl">GitHub light</span></button>
+        </div>
+        <div class="tpls" id="pTpls" aria-label="Templates"></div>
+        <div class="kit preview" id="pPreview"></div>
+        <details class="steps" open>
+          <summary>How to put it on your profile</summary>
+          <ol>
+            <li>Create a public repo named exactly like your username (<code id="pRepoName">you/you</code>). GitHub shows its README on your profile.</li>
+            <li>Download the SVGs and add them to an <code>assets/</code> folder in that repo.</li>
+            <li>Paste the README below into <code>README.md</code> and commit. Stats are a snapshot: regenerate here whenever you like.</li>
+          </ol>
+        </details>
+        <pre class="snip" id="pMd"></pre>
+        <details class="steps perm" open>
+          <summary>🔁 Keep it updated automatically</summary>
+          <p class="hint">A GitHub Action in your profile repo re-renders these cards every Monday with fresh stats. No npm install: it uses the livatar repo directly.</p>
+          <ol>
+            <li>Save <button type="button" class="linkish" id="pKitJson">livatar/kit.json</button> in your <code id="pRepoName2">you/you</code> repo.</li>
+            <li>Save <button type="button" class="linkish" id="pKitYml">.github/workflows/livatar.yml</button> next to it, then run it once from the Actions tab.</li>
+            <li>Use the README above. The Action commits new SVGs to <code>assets/</code> whenever your numbers change.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="sceneTab" role="tabpanel" aria-labelledby="tabScene" hidden>
 
   <div class="studio">
     <div class="panel" id="controls">
@@ -109,6 +266,20 @@
       <p class="hint">Times are in seconds. While someone talks, everyone else looks at them.</p>
       <div class="list" id="beats"></div>
 
+      <h2>Stats &amp; counters <span class="sp"></span><button type="button" id="addStat">+ Add</button></h2>
+      <p class="hint">Big animated numbers in the image: downloads, views, stars, contributors… Type your own numbers. For numbers that update by themselves, use Live badges below.</p>
+      <div class="list" id="stats"></div>
+
+      <h2>Live badges</h2>
+      <p class="hint">Real counters that update on their own, added under the scene in your README (via shields.io and a profile view counter).</p>
+      <div class="fields">
+        <label>Repo (owner/name) <input id="bRepo" placeholder="nuhmanpk/livatar" /></label>
+        <label>npm package <input id="bNpm" placeholder="livatar" /></label>
+        <label>GitHub user (profile views) <input id="bUser" placeholder="nuhmanpk" /></label>
+        <label>Badge style <select id="bStyle"><option>for-the-badge</option><option>flat</option><option>flat-square</option><option>plastic</option><option>social</option></select></label>
+      </div>
+      <div class="cardpick" id="bShow"></div>
+
       <h2>Buttons &amp; socials <span class="sp"></span><button type="button" id="addLink">+ Add</button></h2>
       <p class="hint">A row of animated brand buttons: follow, sponsor, buy me a coffee, your stack… Any of the 540+ livatar icons. (Images in a README can't be clicked: link the whole image, or add real links under it.)</p>
       <div class="list" id="links"></div>
@@ -121,24 +292,26 @@
         <button type="button" class="primary" id="download">⬇ Download SVG</button>
         <button type="button" id="copyMd">Copy README code</button>
         <button type="button" id="copySvg">Copy SVG</button>
-        <button type="button" id="share">Copy link to this scene</button>
+        <button type="button" id="share" title="Opens the studio with this scene, so others can edit it">Copy editable link</button>
         <button type="button" id="replay" class="ghost">↻ Replay</button>
         <span class="meta" id="meta"></span>
       </div>
       <div class="tools">
-        <span class="hint">Preview on:</span>
-        <button type="button" data-bg="" aria-pressed="true">Page</button>
-        <button type="button" data-bg="light">GitHub light</button>
-        <button type="button" data-bg="dark">GitHub dark</button>
+        <button type="button" class="bgtoggle" id="sBg" role="switch" aria-checked="false" title="Preview on GitHub light / dark"><span class="knob" aria-hidden="true"></span><span class="lbl">GitHub light</span></button>
       </div>
       <pre class="snip" id="snip"></pre>
+      <details class="steps perm" id="sPerm" open>
+        <summary>🔗 Permanent link</summary>
+        <div id="sPermBody"></div>
+      </details>
       <p class="hint">Save the file as <code>assets/livatar-scene.svg</code> in your repo and paste the code above into README.md. "Auto" switches between light and dark with the reader's GitHub theme. GitHub plays CSS animation in images but not JavaScript, so the scene loops on its own. Hover and clicks don't work there.</p>
     </div>
   </div>
+  </section>
 </main>
 
 <script type="module">
-  import { renderScene, PRESETS, PRESET_GROUPS, styles, ICONS } from './engine.js'
+  import { renderScene, PRESETS, PRESET_GROUPS, styles, ICONS, STAT_GLYPH_NAMES, SCENE_STYLES, sceneSlug } from './engine.js'
   import { icon, ANIMATIONS } from '../../dist/icons.js'
   import { createAvatar, MOODS } from '../../dist/index.js'
 
@@ -167,7 +340,42 @@
     $('shape').value = scene.shape ?? 'circle'
     $('cursor').checked = !!scene.cursor
     if (!scene.perRow) $('perRow').value = 8
-    drawCast(); drawBeats(); drawLinks(); render()
+    drawCast(); drawBeats(); drawStats(); drawBadges(); drawLinks(); render()
+  }
+  function drawStats() {
+    $('stats').innerHTML = (scene.stats ?? []).map((x, i) => `<div class="stt" data-i="${i}">
+      <select data-k="glyph" aria-label="Icon">${STAT_GLYPH_NAMES.map((g) => opt(g, g, g === (x.glyph || 'star'))).join('')}</select>
+      <input data-k="value" value="${esc(x.value)}" aria-label="Number" placeholder="10k" />
+      <input data-k="label" value="${esc(x.label)}" aria-label="Label" placeholder="downloads" />
+      <input data-k="color" type="color" value="${x.color || '#7f5af0'}" aria-label="Icon colour" />
+      <button type="button" class="x" data-del aria-label="Remove">✕</button></div>`).join('')
+  }
+  const BADGES = { stars: 'Stars', forks: 'Forks', contributors: 'Contributors', lastCommit: 'Last commit', issues: 'Open issues', npmWeek: 'npm weekly', npmTotal: 'npm total', views: 'Profile views' }
+  function drawBadges() {
+    const b = scene.badges ??= {}
+    $('bRepo').value = b.repo ?? ''; $('bNpm').value = b.npm ?? ''; $('bUser').value = b.user ?? ''; $('bStyle').value = b.style ?? 'for-the-badge'
+    $('bShow').innerHTML = Object.entries(BADGES).map(([k, l]) => `<label><input type="checkbox" data-b="${k}"${b.show?.[k] ? ' checked' : ''}> ${l}</label>`).join('')
+  }
+  function badgeMd() {
+    const b = scene.badges ?? {}, st = encodeURIComponent(b.style || 'for-the-badge'), on = b.show ?? {}
+    const repo = (b.repo || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), npm = (b.npm || '').trim(), user = (b.user || '').trim()
+    const out = []
+    const img = (href, src, alt) => out.push(`<a href="${href}"><img src="${src}" alt="${alt}"></a>`)
+    if (repo) {
+      const gh = 'https://github.com/' + repo, sh = 'https://img.shields.io/github/'
+      if (on.stars) img(gh + '/stargazers', `${sh}stars/${repo}?style=${st}`, 'GitHub stars')
+      if (on.forks) img(gh + '/fork', `${sh}forks/${repo}?style=${st}`, 'GitHub forks')
+      if (on.contributors) img(gh + '/graphs/contributors', `${sh}contributors/${repo}?style=${st}`, 'Contributors')
+      if (on.lastCommit) img(gh + '/commits', `${sh}last-commit/${repo}?style=${st}`, 'Last commit')
+      if (on.issues) img(gh + '/issues', `${sh}issues/${repo}?style=${st}`, 'Open issues')
+    }
+    if (npm) {
+      const n = 'https://www.npmjs.com/package/' + npm
+      if (on.npmWeek) img(n, `https://img.shields.io/npm/dw/${npm}?style=${st}`, 'npm weekly downloads')
+      if (on.npmTotal) img(n, `https://img.shields.io/npm/dt/${npm}?style=${st}`, 'npm total downloads')
+    }
+    if (user && on.views) img('https://github.com/' + user, `https://komarev.com/ghpvc/?username=${encodeURIComponent(user)}&style=${st}&label=Profile+views`, 'Profile views')
+    return out.length ? `\n<p align="center">\n  ${out.join('\n  ')}\n</p>` : ''
   }
   function drawLinks() {
     $('links').innerHTML = (scene.links ?? []).map((l, i) => `<div class="lnk" data-i="${i}">
@@ -205,6 +413,59 @@
     }).join('')
   }
 
+
+  // ---- permanent links (no server: prebuilt files on GitHub Pages, or an Action in your own repo)
+  const SITE = location.hostname.endsWith('github.io') ? new URL('../', location.href).href : 'https://nuhmanpk.github.io/livatar/'
+  const workflow = (json) => `name: livatar README art
+on:
+  schedule: [{ cron: '0 3 * * 1' }] # every Monday
+  workflow_dispatch:
+  push: { paths: ['livatar/**'] }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: nuhmanpk/livatar, ref: main, path: .livatar }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd .livatar && npm ci && npm run build
+      - run: node .livatar/scripts/render-scene.mjs livatar/${json} assets
+        env: { GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }} }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "chore: update livatar art" && git push)
+`
+  window.__lvWorkflow = workflow
+  const saveText = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
+  window.__lvSaveText = saveText
+  let permVariant = ''
+  function drawPerm() {
+    // badges live in the README code, not the image: ignore them when matching a template
+    const art = JSON.stringify(Object.fromEntries(Object.entries(scene).filter(([k]) => k !== 'badges')))
+    const preset = Object.keys(PRESETS).find((k) => JSON.stringify(PRESETS[k]) === art)
+    if (preset) {
+      const slug = sceneSlug(preset), url = `${SITE}scenes/${slug}${permVariant}.svg`
+      $('sPermBody').innerHTML = `<p class="hint">"${esc(preset)}" is a built-in template, so it has a permanent URL on GitHub Pages. Paste it straight into any README.</p>
+        <div class="row2"><label class="hint">Variant <select id="permVar">${opt('', 'auto light/dark', !permVariant)}${opt('-light', 'light', permVariant === '-light')}${opt('-dark', 'dark', permVariant === '-dark')}${SCENE_STYLES.map((st) => opt('--' + st, 'everyone as ' + st, permVariant === '--' + st)).join('')}</select></label>
+        <button type="button" id="permCopy">Copy URL</button><button type="button" id="permCopyMd">Copy README code</button><a href="${url}" target="_blank" rel="noopener">Open ↗</a></div>
+        <pre class="snip">${esc(url)}</pre>`
+      $('permVar').onchange = (e) => { permVariant = e.target.value; drawPerm() }
+      $('permCopy').onclick = (e) => copy(e.currentTarget, url)
+      $('permCopyMd').onclick = (e) => copy(e.currentTarget, `<p align="center">\n  <img src="${url}" alt="${esc(scene.title || preset)}" width="100%">\n</p>` + badgeMd())
+    } else {
+      $('sPermBody').innerHTML = `<p class="hint">This scene is your own, so it lives in your repo. A GitHub Action re-renders it from a small JSON file whenever you change it. No npm install needed.</p>
+        <ol><li>Save <button type="button" class="linkish" id="permJson">livatar/scene.json</button> in your repo.</li>
+        <li>Save <button type="button" class="linkish" id="permYml">.github/workflows/livatar.yml</button>, then run it once from the Actions tab.</li>
+        <li>Use <code>assets/livatar-scene.svg</code> in your README (the code above). Edit the JSON any time and it updates.</li></ol>`
+      $('permJson').onclick = () => saveText('scene.json', JSON.stringify({ ...scene, badges: undefined }, null, 2))
+      $('permYml').onclick = () => saveText('livatar.yml', workflow('scene.json'))
+    }
+  }
   let url = '', svg = '', timer = 0
   function render() {
     clearTimeout(timer)
@@ -212,16 +473,19 @@
       svg = renderScene(scene)
       if (url) URL.revokeObjectURL(url)
       url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
-      $('out').src = url
+      $('out').src = window.__lvSceneDark == null ? url : URL.createObjectURL(new Blob([svg.replaceAll('@media (prefers-color-scheme: dark){', window.__lvSceneDark ? '@media all{' : '@media not all{')], { type: 'image/svg+xml' }))
       $('out').alt = scene.title || 'livatar scene'
       const kb = new Blob([svg]).size / 1024
       $('meta').textContent = `${svg.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).join(' × ')} · ${kb.toFixed(0)} KB${kb > 400 ? ' (big: try fewer characters)' : ''}`
       const alt = esc(scene.title || scene.cast.map((c) => c.name || c.seed).join(', '))
-      $('snip').textContent = `<p align="center">\n  <img src="assets/livatar-scene.svg" alt="${alt}" width="100%">\n</p>`
+      $('snip').textContent = `<p align="center">\n  <img src="assets/livatar-scene.svg" alt="${alt}" width="100%">\n</p>` + badgeMd()
       // keep work across reloads without filling the address bar
       try { localStorage.setItem('livatar-readme-scene', JSON.stringify(scene)) } catch {}
+      drawPerm()
     }, 120)
   }
+
+  window.__lvSceneBg = (dark) => { window.__lvSceneDark = dark; render() }
 
   // events
   $('presets').addEventListener('click', (e) => {
@@ -274,6 +538,15 @@
     drawBeats(); render()
   })
 
+  $('stats').addEventListener('input', (e) => {
+    const row = e.target.closest('.stt'); if (!row) return
+    scene.stats[+row.dataset.i][e.target.dataset.k] = e.target.value; drawPresets(); render()
+  })
+  $('stats').addEventListener('click', (e) => { if (!e.target.hasAttribute('data-del')) return; scene.stats.splice(+e.target.closest('.stt').dataset.i, 1); drawStats(); render() })
+  $('addStat').addEventListener('click', () => { (scene.stats ??= []).push({ glyph: 'download', value: '10k', label: 'downloads' }); drawStats(); render() })
+  for (const [id, k] of [['bRepo', 'repo'], ['bNpm', 'npm'], ['bUser', 'user'], ['bStyle', 'style']]) $(id).addEventListener('input', (e) => { (scene.badges ??= {})[k] = e.target.value; render() })
+  $('bShow').addEventListener('change', (e) => { const b = scene.badges ??= {}; (b.show ??= {})[e.target.dataset.b] = e.target.checked; render() })
+
   $('iconNames').innerHTML = Object.keys(ICONS).map((k) => `<option value="${k}">`).join('')
   $('links').addEventListener('input', (e) => {
     const row = e.target.closest('.lnk'); if (!row) return
@@ -295,19 +568,214 @@
   // the scene only goes into a URL when you ask for a link to share
   $('share').addEventListener('click', (e) => copy(e.currentTarget, location.origin + location.pathname + '#' + toHash()))
   $('replay').addEventListener('click', () => { const s = $('out').src; $('out').src = ''; requestAnimationFrame(() => ($('out').src = s)) })
-  document.querySelectorAll('[data-bg]').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-bg]').forEach((x) => x.setAttribute('aria-pressed', x === b))
-    $('preview').className = 'preview ' + b.dataset.bg
-  }))
+
 
   let saved = fromHash()
-  if (saved) history.replaceState(null, '', location.pathname) // opened from a shared link: load it, then tidy the address
+  if (saved) { window.__lvSceneLink = true; history.replaceState(null, '', location.pathname) } // opened from a shared link: load it, then tidy the address
   else try { saved = JSON.parse(localStorage.getItem('livatar-readme-scene')) } catch {}
   scene = saved && Array.isArray(saved.cast) ? saved : clone(PRESETS['Meet the team'])
   // highlight the preset the scene came from, if it hasn't been edited
   const same = Object.keys(PRESETS).find((k) => JSON.stringify(PRESETS[k]) === JSON.stringify(scene))
   drawPresets(same ?? (saved ? null : 'Meet the team'))
   drawScene()
+</script>
+<script type="module">
+  // ---------- Profile README kit ----------
+  import { CARDS, TEMPLATES, DEMO, DEFAULT_LOGIN, fetchProfile, profileReadme } from './profile.js'
+  import { styles, ICONS } from './engine.js'
+  import { createAvatar, MOODS, variantsOf } from '../../dist/index.js'
+  const $ = (id) => document.getElementById(id)
+  const KEY = 'livatar-readme-profile'
+  const STYLE_NAMES = Object.keys(styles)
+  const PICKS = ['memoji', 'buddy', 'human', 'clay', 'animal', 'bot', 'ghost', 'dev', 'monster', 'alien', 'pixel', 'emoji'].filter((k) => styles[k])
+  const ACCENTS = ['#7f5af0', '#2f81f7', '#1f883d', '#e8743b', '#d63384', '#0aa5a5', '#1f1a2e']
+  const opt = (v, label = v, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${label}</option>`
+  const list = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean)
+  const faceUrl = (style, seed, mood, options) => { try { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(createAvatar(styles[style] ?? styles.buddy, { seed, size: 44, mood, options })) } catch { return '' } }
+
+  // everything the kit needs; saved locally and shareable by link
+  let st = { data: null, style: 'memoji', mood: 'happy', kind: '', seed: '', repoStyle: 'animal', theme: 'auto', accent: '#7f5af0', width: 840, half: true, greeting: '', roles: 'Developer, Open source fan, Always learning', bio: null, socialsLine: '', extra: '', template: 'Classic', order: null, cards: { header: true, stats: true, langs: true, repos: true, socials: true, footer: true }, repoCount: 4, langCount: 6, forks: false, langIcons: true, hide: '' }
+  try { const h = location.hash.startsWith('#kit=') ? JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(5))))) : null; if (h) { st = { ...st, ...h }; window.__lvKitLink = true; history.replaceState(null, '', location.pathname); showTab('profile') } else Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}) } catch {}
+
+  // ui setup
+  $('pStyle').innerHTML = STYLE_NAMES.map((s) => opt(s)).join('')
+  $('pRepoStyle').innerHTML = STYLE_NAMES.map((s) => opt(s)).join('')
+  $('pMood').innerHTML = MOODS.map((m) => opt(m)).join('')
+  $('pSwatches').innerHTML = ACCENTS.map((c) => `<button type="button" style="background:${c}" data-c="${c}" aria-label="Accent ${c}"></button>`).join('')
+  $('pCards').innerHTML = Object.entries(CARDS).map(([k, c]) => `<label><input type="checkbox" data-card="${k}"> ${c.label}</label>`).join('')
+
+  function drawTpls() {
+    $('pTpls').innerHTML = Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" data-tpl="${k}" aria-pressed="${k === st.template}"><b>${k}</b><span>${t.desc}</span></button>`).join('')
+  }
+  $('pTpls').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tpl]'); if (!b) return
+    const t = TEMPLATES[b.dataset.tpl]
+    st.template = b.dataset.tpl; st.order = [...t.cards]
+    st.cards = Object.fromEntries(Object.keys(CARDS).map((k) => [k, t.cards.includes(k)]))
+    Object.assign(st, { theme: 'auto', accent: '#7f5af0' }, t.look)
+    fill(); render()
+  })
+  function drawPick() {
+    const seed = st.seed || st.data?.login || 'you'
+    $('pPick').innerHTML = PICKS.map((k) => `<button type="button" data-style="${k}" aria-pressed="${k === st.style}" title="${k}" aria-label="${k}"><img alt="" src="${faceUrl(k, seed, st.mood)}"></button>`).join('')
+  }
+  function drawKind() {
+    const v = styles[st.style] ? variantsOf(styles[st.style]) : {}
+    const vk = ['kind', 'species'].find((k) => Array.isArray(v[k]))
+    const kinds = vk && v[vk]
+    $('pKindWrap').hidden = !kinds
+    $('pKindWrap').firstChild.textContent = vk === 'species' ? 'Species ' : 'Kind '
+    if (kinds) $('pKind').innerHTML = opt('', 'random') + kinds.map((k) => opt(k, k, k === st.kind)).join('')
+  }
+  function fill() {
+    const p = st.data
+    $('pStyle').value = st.style; $('pMood').value = st.mood; $('pRepoStyle').value = st.repoStyle; $('pSeed').value = st.seed
+    $('pTheme').value = st.theme; $('pAccent').value = st.accent; $('pWidth').value = String(st.width); $('pHalf').checked = st.half
+    $('pGreeting').value = st.greeting; $('pRoles').value = st.roles; $('pBio').value = st.bio ?? p?.bio ?? ''; $('pSocialsLine').value = st.socialsLine; $('pExtra').value = st.extra
+    $('pRepoCount').value = String(st.repoCount); $('pLangCount').value = String(st.langCount); $('pForks').checked = st.forks; $('pLangIcons').checked = st.langIcons; $('pHide').value = st.hide
+    document.querySelectorAll('[data-card]').forEach((c) => (c.checked = !!st.cards[c.dataset.card]))
+    if (p) $('ghUser').value = p.login
+    drawKind(); drawPick(); drawTpls()
+  }
+
+  const files = {}
+  let timer = 0, previewDark = false
+  function render() {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify(st)) } catch {}
+      const raw = st.data ?? DEMO
+      const p = { ...raw, bio: st.bio ?? raw.bio }
+      const o = {
+        style: st.style, mood: st.mood, options: st.kind ? { [Array.isArray(variantsOf(styles[st.style] ?? styles.buddy).species) ? 'species' : 'kind']: st.kind } : undefined, repoStyle: st.repoStyle, theme: st.theme, accent: st.accent, width: +st.width, half: st.half,
+        greeting: st.greeting, roles: list(st.roles), socialsLine: st.socialsLine, extraSocials: list(st.extra).map((i) => ({ icon: i.toLowerCase(), text: i })),
+        repoCount: +st.repoCount, langCount: +st.langCount, includeForks: st.forks, langIcons: st.langIcons, hideRepos: list(st.hide),
+      }
+      if (st.seed) p.login = st.seed // the character follows the seed; links keep the real login below
+      const real = { ...p, login: raw.login }
+      for (const k of Object.keys(files)) delete files[k]
+      for (const [k, c] of Object.entries(CARDS)) if (st.cards[k]) files[k] = c.render(k === 'socials' || k === 'footer' || k === 'repos' ? { ...real, login: p.login } : p, o)
+      const fig = (k) => {
+        // preview only: 'auto' cards follow the light/dark switch instead of this computer's setting
+        const shown = files[k].replaceAll('@media (prefers-color-scheme: dark){', previewDark ? '@media all{' : '@media not all{')
+        const url = URL.createObjectURL(new Blob([shown], { type: 'image/svg+xml' }))
+        return `<figure><img src="${url}" alt="${CARDS[k].label} card"><figcaption><b>${CARDS[k].label}</b>${(new Blob([files[k]]).size / 1024).toFixed(0)} KB <button type="button" data-dl="${k}">⬇ SVG</button><button type="button" data-cp="${k}">Copy</button></figcaption></figure>`
+      }
+      document.querySelectorAll('#pPreview img').forEach((i) => URL.revokeObjectURL(i.src))
+      const side = ['stats', 'langs'].filter((k) => files[k])
+      let html = ''
+      const order = [...(st.order ?? []), ...Object.keys(CARDS).filter((k) => !(st.order ?? []).includes(k))]
+      for (const k of order) {
+        if (!files[k]) continue
+        if (k === 'stats' || k === 'langs') { if (k === side[0]) html += st.half && side.length === 2 ? `<div class="pair">${side.map(fig).join('')}</div>` : side.map(fig).join(''); continue }
+        html += fig(k)
+      }
+      $('pPreview').innerHTML = html || '<p class="hint">Pick at least one card.</p>'
+      $('pMd').textContent = profileReadme(real, o, st.cards, 'assets', order)
+      $('pRepoName').textContent = `${raw.login}/${raw.login}`
+      $('pRepoName2').textContent = `${raw.login}/${raw.login}`
+    }, 150)
+  }
+
+  // events
+  const bind = (id, key, map = (v) => v, ev = 'input') => $(id).addEventListener(ev, (e) => { st[key] = map(e.target.type === 'checkbox' ? e.target.checked : e.target.value); if (key === 'style') { st.kind = ''; drawKind() } if (['style', 'mood', 'seed'].includes(key)) drawPick(); render() })
+  bind('pStyle', 'style'); bind('pMood', 'mood'); bind('pKind', 'kind'); bind('pSeed', 'seed'); bind('pRepoStyle', 'repoStyle')
+  bind('pTheme', 'theme'); bind('pAccent', 'accent'); bind('pWidth', 'width', Number); bind('pHalf', 'half', Boolean, 'change')
+  bind('pGreeting', 'greeting'); bind('pRoles', 'roles'); bind('pBio', 'bio'); bind('pSocialsLine', 'socialsLine'); bind('pExtra', 'extra')
+  bind('pRepoCount', 'repoCount', Number); bind('pLangCount', 'langCount', Number); bind('pForks', 'forks', Boolean, 'change'); bind('pLangIcons', 'langIcons', Boolean, 'change'); bind('pHide', 'hide')
+  $('pCards').addEventListener('change', (e) => { st.cards[e.target.dataset.card] = e.target.checked; st.template = null; drawTpls(); render() })
+  $('pPick').addEventListener('click', (e) => { const b = e.target.closest('[data-style]'); if (!b) return; st.style = b.dataset.style; st.kind = ''; fill(); render() })
+  $('pSwatches').addEventListener('click', (e) => { const c = e.target.dataset.c; if (!c) return; st.accent = c; $('pAccent').value = c; render() })
+
+  // ---- manual entry: mirrors st.data, and is the fallback when GitHub blocks the lookup
+  const M = () => document.querySelectorAll('[data-m]')
+  function fillManual() {
+    const p = st.data ?? DEMO
+    const val = {
+      ...p, since: p.createdAt ? new Date(p.createdAt).getFullYear() : '',
+      langsText: Object.entries(p.langs).sort((a, b) => b[1] - a[1]).map(([l, v]) => `${l} ${Math.round(v)}`).join(', '),
+      reposText: [...p.repos].filter((r) => !r.fork).sort((a, b) => b.stars - a.stars).slice(0, 8).map((r) => [r.name, r.description, r.language, r.stars, r.forks].join(' | ')).join('\n'),
+    }
+    M().forEach((i) => (i.value = val[i.dataset.m] ?? ''))
+  }
+  $('pManual').addEventListener('input', (e) => {
+    const k = e.target.dataset.m; if (!k) return
+    st.data = st.data ? { ...st.data } : JSON.parse(JSON.stringify(DEMO))
+    const v = e.target.value, d = st.data
+    if (k === 'since') d.createdAt = /^\d{4}$/.test(v) ? `${v}-01-01T00:00:00Z` : d.createdAt
+    else if (k === 'langsText') d.langs = Object.fromEntries(v.split(',').map((x) => x.trim().match(/^(.+?)\s+([\d.]+)%?$/)).filter(Boolean).map((m) => [m[1], +m[2]]))
+    else if (k === 'reposText') d.repos = v.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((a) => a[0]).map(([name, description = '', language = '', stars = 0, forks = 0]) => ({ name, description, language, stars: +stars || 0, forks: +forks || 0, fork: false, archived: false }))
+    else d[k] = e.target.type === 'number' ? +v || 0 : v
+    if (k === 'login') { $('ghUser').value = v; drawPick() }
+    render()
+  })
+
+  async function load(login, quiet) {
+    if (!login.trim()) return
+    $('ghStatus').textContent = 'Loading…'; $('ghLoad').disabled = true
+    try {
+      st.data = await fetchProfile(login); st.bio = null; st.seed = ''
+      $('ghStatus').textContent = `Loaded ${st.data.name} (@${st.data.login}), ${st.data.repos.length} repos. Numbers are a snapshot: reload any time.`
+      fill(); fillManual(); render()
+    } catch (err) {
+      $('ghStatus').textContent = err.message
+      $('ghStatus').classList.add('err')
+      if (err.manual) { $('pManual').open = true; if (!st.data) { st.data = { ...JSON.parse(JSON.stringify(DEMO)), login: login.trim(), name: login.trim() }; fillManual(); render() } }
+      setTimeout(() => $('ghStatus').classList.remove('err'), 6000)
+    } finally { $('ghLoad').disabled = false }
+  }
+  $('ghForm').addEventListener('submit', (e) => { e.preventDefault(); load($('ghUser').value) })
+  $('ghDemo').addEventListener('click', () => { st.data = JSON.parse(JSON.stringify(DEMO)); st.bio = null; st.seed = ''; $('ghUser').value = DEMO.login; fill(); fillManual(); render() })
+
+  const flash = (btn, text) => { const t = btn.textContent; btn.textContent = text; setTimeout(() => (btn.textContent = t), 1300) }
+  const copy = async (btn, text) => { try { await navigator.clipboard.writeText(text); flash(btn, 'Copied!') } catch { flash(btn, 'Copy failed') } }
+  const download = (k) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([files[k]], { type: 'image/svg+xml' })); a.download = CARDS[k].file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
+  $('pPreview').addEventListener('click', (e) => { const d = e.target.dataset; if (d.dl) download(d.dl); if (d.cp) copy(e.target, files[d.cp]) })
+  $('pAll').addEventListener('click', async () => {
+    const md = document.createElement('a'); md.href = URL.createObjectURL(new Blob([$('pMd').textContent], { type: 'text/markdown' })); md.download = 'README.md'
+    for (const k of Object.keys(files)) { download(k); await new Promise((r) => setTimeout(r, 250)) }
+    md.click()
+  })
+  $('pKitJson').addEventListener('click', () => {
+    const { data, ...rest } = st
+    const v = styles[st.style] ? variantsOf(styles[st.style]) : {}
+    window.__lvSaveText('kit.json', JSON.stringify({ kit: { ...rest, login: (st.data ?? DEMO).login, kindKey: Array.isArray(v.species) ? 'species' : 'kind', order: st.order ?? undefined } }, null, 2))
+  })
+  $('pKitYml').addEventListener('click', () => window.__lvSaveText('livatar.yml', window.__lvWorkflow('kit.json')))
+  $('pCopyMd').addEventListener('click', (e) => copy(e.currentTarget, $('pMd').textContent))
+  $('pShare').addEventListener('click', (e) => copy(e.currentTarget, location.origin + location.pathname + '#kit=' + btoa(unescape(encodeURIComponent(JSON.stringify(st))))))
+
+
+  // one light/dark switch for both previews, remembered
+  const setBg = (dark) => {
+    for (const [btn, prev, base] of [['pBg', 'pPreview', 'kit preview '], ['sBg', 'preview', 'preview ']]) {
+      $(btn).setAttribute('aria-checked', dark); $(btn).querySelector('.lbl').textContent = dark ? 'GitHub dark' : 'GitHub light'
+      $(prev).className = base + (dark ? 'dark' : 'light')
+    }
+    try { localStorage.setItem('livatar-readme-bg', dark ? 'dark' : 'light') } catch {}
+    previewDark = dark; render()
+    // the scene preview too
+    if (window.__lvSceneBg) window.__lvSceneBg(dark)
+  }
+  for (const id of ['pBg', 'sBg']) $(id).addEventListener('click', () => setBg($(id).getAttribute('aria-checked') !== 'true'))
+  let bg = 'light'; try { bg = localStorage.getItem('livatar-readme-bg') || 'light' } catch {}
+  setBg(bg === 'dark')
+
+  // tabs
+  function showTab(t) {
+    $('profileTab').hidden = t !== 'profile'; $('sceneTab').hidden = t === 'profile'
+    $('tabProfile').setAttribute('aria-selected', t === 'profile'); $('tabScene').setAttribute('aria-selected', t !== 'profile')
+    try { localStorage.setItem('livatar-readme-tab', t) } catch {}
+  }
+  $('tabProfile').addEventListener('click', () => showTab('profile'))
+  $('tabScene').addEventListener('click', () => showTab('scene'))
+  // a shared scene link opens the scene studio; otherwise the last tab you used
+  let last = 'profile'; try { last = localStorage.getItem('livatar-readme-tab') || 'profile' } catch {}
+  if (window.__lvSceneLink) last = 'scene'
+  if (!window.__lvKitLink) showTab(last)
+
+  fill(); fillManual(); render()
+  if (!st.data) { $('ghUser').value = DEFAULT_LOGIN; load(DEFAULT_LOGIN) }
 </script>
 <script type="module" src="../ui.js"></script>
 </body>

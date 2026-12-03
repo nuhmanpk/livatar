@@ -167,6 +167,22 @@ const showCss = (cls, dur, windows, from = 0) => {
 }
 
 
+const STAT_GLYPHS = {
+  star: 'M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2 4.1 13.4 5 9 1.7 6l4.4-.5z',
+  download: 'M7 1.5h2v6.2l2.3-2.3 1.4 1.4L8 11.5 3.3 6.8l1.4-1.4L7 7.7zM2 12.5h12v2H2z',
+  eye: 'M8 3.5c3.2 0 5.6 2.2 6.5 4.5-.9 2.3-3.3 4.5-6.5 4.5S2.4 10.3 1.5 8C2.4 5.7 4.8 3.5 8 3.5zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  people: 'M5.5 7.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm5.5.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM1 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4zm10.5 0c0-1.2-.4-2.3-1.1-3.1.4-.1.7-.1 1.1-.1 2 0 3.5 1.2 3.5 3.2z',
+  heart: 'M8 14S1.5 10.2 1.5 5.8A3.3 3.3 0 0 1 8 4.3a3.3 3.3 0 0 1 6.5 1.5C14.5 10.2 8 14 8 14z',
+  fork: 'M4 1.5a2 2 0 0 1 .9 3.8V6c0 .6.4 1 1 1h4.2c.6 0 1-.4 1-1v-.7a2 2 0 1 1 1.8 0V6c0 1.6-1.2 2.8-2.8 2.8H8.9v1.9a2 2 0 1 1-1.8 0V8.8H5.9C4.3 8.8 3.1 7.6 3.1 6v-.7A2 2 0 0 1 4 1.5z',
+  rocket: 'M9.5 1.5c2.5 0 5 .5 5 .5s.5 2.5-.5 5l-4 4-1 2.5-2-2-2.5-2-2-2 2.5-1zM5 11l-2.5 3.5L6 12z',
+  check: 'M6.5 11.2 3 7.7l1.4-1.4 2.1 2.1 5.1-5.1L13 4.7z',
+  bug: 'M5 4a3 3 0 0 1 6 0zM3.5 5.5h9v3a4.5 4.5 0 0 1-9 0zM1.5 7h2m9 0h2M1.5 11h2.3m8.4 0h2.3',
+  chat: 'M2 3h12v8H7l-3.5 3v-3H2z',
+  code: 'M5.3 4 1.3 8l4 4 1.4-1.4L4.1 8l2.6-2.6zm5.4 0L9.3 5.4 11.9 8l-2.6 2.6 1.4 1.4 4-4z',
+  globe: 'M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 1.6c-.9 1-1.5 2.7-1.6 4.1h3.2C9.5 5.8 8.9 4.1 8 3.1zm-1.6 5.7c.1 1.4.7 3 1.6 4.1.9-1 1.5-2.7 1.6-4.1z',
+}
+export const STAT_GLYPH_NAMES = Object.keys(STAT_GLYPHS)
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const hash = (s) => { let x = 2166136261; for (const ch of String(s)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619); return x >>> 0 }
 
@@ -198,8 +214,13 @@ export function renderScene(scene) {
   const linksW = links.reduce((a, l) => a + pill(l), 0) + Math.max(0, links.length - 1) * 10
   const W0 = Math.max(scene.width ?? 0, contentW + 64, scene.title ? Math.min(900, scene.title.length * 22 + 80) : 0)
   const linksH = links.length ? 58 : 0
-  const W = Math.max(W0, linksW + 48)
-  const H = Math.max(scene.height ?? 0, 28 + titleH + rows * rowH + (rows - 1) * 16 + linksH + 28)
+  // stat tiles: big numbers people type in (downloads, views, stars…). README images can't count by themselves.
+  const stats = (scene.stats ?? []).filter((x) => x && (x.value || x.label))
+  const tileW = (x) => Math.max(110, Math.max([...String(x.value ?? '')].length * 15, [...String(x.label ?? '')].length * 7.2) + 56)
+  const statsW = stats.reduce((a, x) => a + tileW(x), 0) + Math.max(0, stats.length - 1) * 12
+  const statsH = stats.length ? 86 : 0
+  const W = Math.max(W0, linksW + 48, statsW + 48)
+  const H = Math.max(scene.height ?? 0, 28 + titleH + rows * rowH + (rows - 1) * 16 + statsH + linksH + 28)
   const top = 28 + titleH
   const slot = (i) => {
     const r = Math.floor(i / perRow), inRow = Math.min(perRow, cast.length - r * perRow)
@@ -291,6 +312,16 @@ export function renderScene(scene) {
   if (scene.title) body.unshift(`<text x="${W / 2}" y="${28 + 34}" text-anchor="middle" class="fg" font-size="32" font-weight="800" letter-spacing="-0.5">${esc(scene.title)}</text>`)
   if (scene.subtitle) body.unshift(`<text x="${W / 2}" y="${28 + (scene.title ? 64 : 18)}" text-anchor="middle" class="muted" font-size="15">${esc(scene.subtitle)}</text>`)
 
+  if (stats.length) {
+    let sx = (W - statsW) / 2
+    const sy = top + bubbleH + rows * rowH + (rows - 1) * 16 - bubbleH + 14
+    css.push('@keyframes stpop{0%,4%{opacity:0;transform:translateY(10px) scale(.9)}10%,100%{opacity:1;transform:none}}@keyframes stbump{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.12)}94%{transform:scale(.97)}}')
+    stats.forEach((x, k) => {
+      const w = tileW(x), g = STAT_GLYPHS[x.glyph] ?? STAT_GLYPHS.star
+      body.push(`<g style="animation:stpop ${dur}s ease-out infinite ${f(k * 0.12)}s"><rect x="${f(sx)}" y="${f(sy)}" width="${f(w)}" height="68" rx="16" class="card line" stroke-width="1.5"/><svg x="${f(sx + 14)}" y="${f(sy + 14)}" width="22" height="22" viewBox="0 0 16 16"><path d="${g}" fill="${x.color || '#7f5af0'}"/></svg><g style="transform-origin:${f(sx + 44)}px ${f(sy + 30)}px;animation:stbump ${dur}s ease-in-out infinite ${f(1 + k * 0.4)}s"><text x="${f(sx + 44)}" y="${f(sy + 34)}" class="fg" font-size="24" font-weight="800">${esc(x.value ?? '')}</text></g><text x="${f(sx + 44)}" y="${f(sy + 54)}" class="muted" font-size="12" font-weight="600">${esc(x.label ?? '')}</text></g>`)
+      sx += w + 12
+    })
+  }
   if (links.length) {
     let lx = (W - linksW) / 2
     const ly = H - 28 - 42
@@ -337,14 +368,57 @@ export const PRESETS = {
   'Open to work': { title: 'Open to work ✨', subtitle: 'Frontend · Design systems · Animation', duration: 10, size: 120, cast: [who('memoji', 'jobseeker', null)], beats: [say(0.5, 3, 0, "Let's build something fun!"), mood(4, 3, 0, 'happy'), { at: 7, for: 1, who: 0, do: 'poke' }], links: [{ icon: 'linkedin', text: 'Hire me', animation: 'heartbeat' }, { icon: 'gmail', text: 'Email', animation: 'bounce' }] },
   'Thanks for visiting': { title: 'Thanks for visiting!', subtitle: 'Come back soon 💜', cursor: true, duration: 10, size: 64, gap: 18, perRow: 7, cast: Array.from({ length: 7 }, (_, i) => who(MIX[(i * 2) % MIX.length], 'bye' + i)), beats: [...Array.from({ length: 7 }, (_, i) => mood(1 + i * 0.6, 1.6, i, 'happy')), { at: 7, for: 2.5, who: 3, do: 'sleep' }, say(6, 2.5, 0, 'Bye! 👋')] },
   Standup: { title: 'Daily standup', duration: 14, size: 84, cast: ['ada', 'bob', 'cy', 'dee'].map((n) => who('human', n, n)), beats: [say(0.5, 3, 0, 'Shipped the poll 🚀'), say(4, 3, 2, 'Reviewing PRs today'), say(7.5, 3, 3, 'Blocked on CI 😩'), mood(9, 2, 1, 'sad'), { at: 10.5, for: 3, who: 1, do: 'sleep' }] },
+  'Core maintainers': { title: 'Core maintainers', subtitle: 'The folks who keep the lights on', duration: 14, size: 92, gap: 56, cast: [who('memoji', 'lead', 'Lead'), who('human', 'reviewer', 'Reviews'), who('clay', 'releases', 'Releases'), who('bot', 'triage', 'Triage bot')], beats: [say(0.5, 2.6, 0, 'Roadmap is up 🗺️'), say(3.4, 2.6, 1, '12 PRs reviewed ✅'), say(6.3, 2.6, 2, 'v3.1 shipped 🚀'), say(9.2, 2.6, 3, '40 issues labelled 🏷️'), mood(12, 2, 0, 'love'), mood(12, 2, 1, 'happy'), mood(12, 2, 2, 'happy'), mood(12, 2, 3, 'happy')] },
+  'Around the world': { title: 'A team across time zones 🌍', subtitle: 'Someone is always awake', duration: 14, size: 80, gap: 40, cast: [who('human', 'tokyo', 'Tokyo'), who('memoji', 'berlin', 'Berlin'), who('clay', 'lagos', 'Lagos'), who('buddy', 'sf', 'San Francisco')], beats: [say(0.5, 3, 0, 'おはよう ☀️'), { at: 0.5, for: 4, who: 3, do: 'sleep' }, say(3.8, 3, 1, 'Guten Tag 👋'), say(7, 3, 2, 'Ẹ n lẹ́ 🌍'), { at: 7.5, for: 5, who: 0, do: 'sleep' }, say(10.2, 3, 3, 'Morning, folks ☕')] },
+  'Code of conduct': { title: 'Be kind, be curious 💜', subtitle: 'Read our Code of Conduct before you post', duration: 12, size: 84, gap: 40, cast: [who('buddy', 'coc1', null), who('animal', 'coc2', null), who('ghost', 'coc3', null), who('plant', 'coc4', null)], beats: [say(0.5, 2.4, 0, 'Assume good intent 🤝'), say(3.1, 2.4, 1, 'No question is silly 🙋'), say(5.7, 2.4, 2, 'Credit others ✨'), say(8.3, 2.4, 3, 'Disagree kindly 🌱'), mood(10.8, 1.2, 0, 'love'), mood(10.8, 1.2, 1, 'love'), mood(10.8, 1.2, 2, 'love'), mood(10.8, 1.2, 3, 'love')] },
+  'Join the community': { title: 'Come hang out 💬', subtitle: '2,000+ builders sharing ideas every day', cursor: true, duration: 12, size: 64, gap: 18, perRow: 7, cast: Array.from({ length: 7 }, (_, i) => who(MIX[(i * 3) % MIX.length], 'hang' + i)), beats: [say(1, 2.5, 3, 'Join us! 👋'), mood(4, 2, 1, 'happy'), mood(5, 2, 5, 'love'), say(7, 2.5, 0, 'Show your project 🎨')], links: [{ icon: 'discord', text: 'Discord', animation: 'jelly' }, { icon: 'github', text: 'Discussions', animation: 'wiggle' }, { icon: 'reddit', text: 'Reddit', animation: 'bounce' }] },
+  'Good first issues': { title: 'Good first issues 🌱', subtitle: 'Small, friendly tasks to get started', duration: 12, size: 84, gap: 70, cast: [who('plant', 'seedling', 'You'), who('memoji', 'mentor', 'Mentor'), who('bot', 'labeler', 'Bot')], beats: [say(0.5, 2.4, 2, 'Labelled 5 issues 🏷️'), mood(3, 2.2, 0, 'confused'), say(3, 2.4, 0, 'Which one is easy?'), say(5.8, 2.6, 1, 'Try the docs typo 📝'), mood(8.8, 2.8, 0, 'love'), say(8.8, 2.8, 0, 'Done in 5 minutes!')] },
+  'Translators wanted': { title: 'Help us translate 🌐', subtitle: 'Speak another language? Your PR is welcome', duration: 14, size: 72, gap: 30, cast: [who('memoji', 'es', 'es'), who('human', 'fr', 'fr'), who('clay', 'hi', 'hi'), who('buddy', 'ja', 'ja'), who('animal', 'pt', 'pt')], beats: [say(0.5, 2.2, 0, '¡Hola! 👋'), say(2.9, 2.2, 1, 'Bonjour ! 🥐'), say(5.3, 2.2, 2, 'नमस्ते 🙏'), say(7.7, 2.2, 3, 'こんにちは 🌸'), say(10.1, 2.2, 4, 'Olá! 🎉'), mood(12.4, 1.4, 0, 'love'), mood(12.4, 1.4, 2, 'love'), mood(12.4, 1.4, 4, 'love')] },
+  'Hacktoberfest': { title: 'Hacktoberfest is on 🎃', subtitle: 'Issues labelled hacktoberfest are open for you', cursor: true, duration: 12, size: 72, gap: 22, cast: [who('monster', 'hf1', null), who('ghost', 'hf2', null), who('food', 'hf3', null, 'cupcake'), who('dev', 'hf4', 'You')], beats: [say(1, 2.4, 0, 'Boo! 👻'), mood(3.6, 2, 1, 'surprised'), say(6, 2.6, 3, '4 PRs merged 🏆'), mood(8.8, 2.6, 3, 'love'), mood(8.8, 2.6, 0, 'happy')] },
+  'Community call': { title: 'Monthly community call 📅', subtitle: 'First Thursday · 17:00 UTC · everyone welcome', duration: 15, size: 80, gap: 34, cast: [who('memoji', 'host', 'Host'), who('human', 'guest1', 'Sam'), who('clay', 'guest2', 'Riya'), who('buddy', 'guest3', 'Leo')], beats: [say(0.5, 2.6, 0, 'Welcome everyone! 🎙️'), say(3.4, 2.6, 1, 'Demo time 🖥️'), { at: 3.4, for: 2.6, who: 2, do: 'look', target: 1 }, say(6.3, 2.6, 2, 'Love that feature 😍'), mood(6.3, 2.6, 2, 'love'), { at: 9.2, for: 3, who: 3, do: 'sleep' }, say(9.2, 2.6, 0, 'Any questions? 🙋'), say(12.1, 2.4, 3, "Huh? I'm here! 😅")] },
+  'Shoutouts': { title: 'Shoutouts this month 🙌', subtitle: 'Thank you for going above and beyond', duration: 12, size: 84, gap: 50, cast: [who('memoji', 'kudos1', '@sam'), who('human', 'kudos2', '@riya'), who('clay', 'kudos3', '@leo')], beats: [say(0.5, 2.6, 0, 'Fixed 9 bugs 🐛'), mood(0.5, 3, 0, 'happy'), say(3.4, 2.6, 1, 'Rewrote the docs 📚'), mood(3.4, 3, 1, 'happy'), say(6.3, 2.6, 2, 'Answered 50 questions 💬'), mood(6.3, 3, 2, 'happy'), mood(9.3, 2.5, 0, 'love'), mood(9.3, 2.5, 1, 'love'), mood(9.3, 2.5, 2, 'love')] },
+  'Team pets': { title: 'The real team 🐾', subtitle: 'Morale officers, on duty', cursor: true, duration: 10, size: 80, gap: 30, cast: ['dog', 'cat', 'bunny', 'fox', 'panda'].map((k) => ({ style: 'animal', seed: 'pet-' + k, name: k[0].toUpperCase() + k.slice(1), options: { species: k } })), beats: [{ at: 2, for: 3, who: 1, do: 'sleep' }, { at: 4, for: 1, who: 0, do: 'poke' }, mood(6, 2, 2, 'love'), say(7, 2.4, 4, 'Snack time? 🎋')] },
+  'Community driven': { title: 'Community driven 🤝', subtitle: 'Built in the open by people like you', cursor: true, duration: 14, size: 60, gap: 16, perRow: 8, cast: Array.from({ length: 8 }, (_, i) => who(['human', 'memoji', 'clay', 'buddy'][i % 4], 'cd' + i)), beats: [say(1, 2.5, 1, 'Opened an issue 🐛'), say(4, 2.5, 4, 'Sent a PR 🔧'), say(7, 2.5, 6, 'Reviewed it ✅'), mood(10, 3, 2, 'love'), mood(10, 3, 5, 'love')], stats: [{ glyph: 'people', value: '320+', label: 'contributors' }, { glyph: 'code', value: '4.1k', label: 'pull requests' }, { glyph: 'chat', value: '9k', label: 'discussions' }] },
+  'Awesome list': { title: 'Awesome livatar ✨', subtitle: 'A curated list of avatars, tools and demos', duration: 12, size: 84, gap: 40, cast: [who('buddy', 'curator', 'Curator'), who('bot', 'linkcheck', 'Link bot'), who('animal', 'reader', 'You')], beats: [say(0.5, 2.6, 0, '150 picks, hand checked 📚'), say(3.4, 2.6, 1, 'All links green ✅'), mood(6.2, 2.6, 2, 'surprised'), say(6.2, 2.6, 2, 'Wow, so many! 🤩'), say(9, 2.6, 0, 'PRs welcome 💜'), mood(9, 2.6, 2, 'love')], stats: [{ glyph: 'star', value: '150+', label: 'curated links', color: '#e3b341' }, { glyph: 'check', value: '100%', label: 'links checked', color: '#1f9d55' }, { glyph: 'people', value: '60', label: 'contributors' }] },
+  'Repo views': { title: 'Thanks for stopping by 👀', subtitle: 'Every visit makes our day', cursor: true, duration: 12, size: 72, gap: 22, cast: [who('ghost', 'peek1', null), who('animal', 'peek2', null), who('memoji', 'peek3', null), who('buddy', 'peek4', null), who('monster', 'peek5', null)], beats: [{ at: 1, for: 1, who: 2, do: 'poke' }, say(3, 2.6, 0, 'Psst… you are visitor #50,001'), mood(6, 3, 1, 'love'), mood(6, 3, 3, 'love')], stats: [{ glyph: 'eye', value: '50k', label: 'repo views' }, { glyph: 'people', value: '12k', label: 'unique visitors' }, { glyph: 'globe', value: '96', label: 'countries' }] },
+  'Total downloads': { title: '1,000,000 downloads 🎉', subtitle: 'Thank you for installing, building and sharing', duration: 12, size: 64, gap: 16, perRow: 8, cast: Array.from({ length: 8 }, (_, i) => who(MIX[i % MIX.length], 'dl' + i)), beats: [...Array.from({ length: 8 }, (_, i) => mood(0.6 + i * 0.4, 3, i, i % 2 ? 'love' : 'happy')), say(5, 3, 3, 'One million! 🥳')], stats: [{ glyph: 'download', value: '1M', label: 'total downloads', color: '#2f81f7' }, { glyph: 'rocket', value: '40k', label: 'weekly installs', color: '#e8743b' }, { glyph: 'star', value: '8.2k', label: 'stars', color: '#e3b341' }] },
+  'Star milestone': { title: 'We hit 10k stars ⭐', subtitle: 'From one weekend project to this. Thank you!', cursor: true, duration: 12, size: 76, gap: 26, cast: [who('planet', 'st1', null), who('buddy', 'st2', null), who('emoji', 'st3', null), who('plant', 'st4', null), who('animal', 'st5', null)], beats: [mood(1, 3, 0, 'happy'), mood(2, 3, 2, 'love'), say(4, 3, 1, '10,000! 🌟'), { at: 7.5, for: 1, who: 4, do: 'poke' }, mood(8.5, 3, 4, 'love')], stats: [{ glyph: 'star', value: '10k', label: 'stars', color: '#e3b341' }, { glyph: 'fork', value: '900', label: 'forks' }, { glyph: 'eye', value: '120', label: 'watching' }] },
+  'Used by': { title: 'Trusted by teams everywhere', subtitle: 'From side projects to production apps', duration: 12, size: 72, gap: 34, cast: [who('tech', 'startup', 'Startups', 'server'), who('dev', 'agency', 'Agencies'), who('human', 'indie', 'Indie devs'), who('bot', 'enterprise', 'Enterprise')], beats: [say(0.6, 2.4, 0, 'Shipped in a day 🚀'), say(3.3, 2.4, 1, 'Clients love it 💜'), say(6, 2.4, 2, 'Tiny bundle 🪶'), say(8.7, 2.4, 3, 'Passed security review ✅')], stats: [{ glyph: 'code', value: '2.4k', label: 'dependent repos' }, { glyph: 'download', value: '180k', label: 'monthly downloads', color: '#2f81f7' }] },
+  'Project health': { title: 'Project health 💚', subtitle: 'Actively maintained and well tested', duration: 12, size: 80, gap: 60, cast: [who('bot', 'ci', 'CI'), who('memoji', 'maint', 'Maintainer'), who('tech', 'bench', 'Benchmarks', 'server')], beats: [say(0.5, 2.4, 0, 'All 812 tests pass ✅'), say(3.2, 2.4, 1, 'Issues answered in a day 💬'), say(5.9, 2.4, 2, 'Faster than last release ⚡'), mood(8.6, 3, 1, 'love')], stats: [{ glyph: 'check', value: '98%', label: 'test coverage', color: '#1f9d55' }, { glyph: 'bug', value: '< 1 day', label: 'median response', color: '#e8743b' }, { glyph: 'rocket', value: 'weekly', label: 'releases' }] },
+  'Changelog': { title: "What's new in v3 ✨", duration: 14, size: 80, gap: 60, cast: [who('memoji', 'cl1', 'Maintainer'), who('animal', 'cl2', 'User'), who('bot', 'cl3', 'Release bot')], beats: [say(0.5, 2.6, 2, 'v3.0.0 published 📦'), say(3.4, 2.6, 0, '40% smaller bundle 🪶'), mood(6.2, 2.6, 1, 'surprised'), say(6.2, 2.6, 1, 'Dark mode?! 🌙'), say(9, 2.6, 0, 'And 12 new styles 🎨'), mood(11.8, 2, 1, 'love')], stats: [{ glyph: 'rocket', value: '12', label: 'new features' }, { glyph: 'bug', value: '48', label: 'bugs fixed', color: '#e8743b' }, { glyph: 'people', value: '23', label: 'new contributors' }] },
   'Crowd banner': { title: 'Hello, world!', subtitle: 'Thanks for stopping by', cursor: true, duration: 10, size: 56, gap: 14, perRow: 10, cast: Array.from({ length: 20 }, (_, i) => who(['buddy', 'animal', 'food', 'plant', 'ghost', 'planet', 'monster', 'emoji'][i % 8], 'crowd' + i)), beats: [mood(5, 2, 4, 'love'), { at: 3, for: 1, who: 11, do: 'poke' }] },
 }
 
+/** URL-safe file name for a template title: 'Bug → fix' → 'bug-fix'. */
+export const sceneSlug = (title) => title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** Styles each template is also pre-rendered in (every character switched to it). */
+export const SCENE_STYLES = ['buddy', 'animal', 'memoji', 'human', 'clay', 'bot', 'ghost', 'monster']
+
 export const PRESET_GROUPS = {
-  'Team & community': ['Meet the team', 'Contributors', 'Sponsors', 'Welcome first PR', 'Thanks for visiting'],
+  'Team & community': ['Meet the team', 'Core maintainers', 'Around the world', 'Team pets', 'Contributors', 'Shoutouts', 'Sponsors', 'Welcome first PR', 'Good first issues', 'Code of conduct', 'Join the community', 'Community call', 'Translators wanted', 'Hacktoberfest', 'Thanks for visiting'],
   'Support & socials': ['Follow me', 'Buy me a coffee', 'Sponsor / donate', 'Star the repo', 'Get support'],
+  'Repo & stats': ['Community driven', 'Awesome list', 'Repo views', 'Total downloads', 'Star milestone', 'Used by', 'Project health', 'Changelog'],
   'Dev & AI': ['Conversation', 'AI crew', 'Bug → fix', 'PR review', 'Release party', 'Standup'],
   'Profile & more': ['Profile intro', 'Open to work', 'We are hiring', 'Crowd banner'],
 }
 
 export { styles, ICONS }
+
+// ---- shared with profile.js (README profile cards) ----
+export { doc, esc, f, pc, hash }
+/** Start a new file: fresh ids and deterministic randomness from a key. */
+export const begin = (key) => { uid = 0; reseed(hash(key)) }
+/** Light/dark CSS for a file: engine classes plus extra rules per mode. */
+export const themeCss = (mode = 'auto', light = '', dark = '') => {
+  const L = LIGHT + light, D = DARK + dark
+  return (mode === 'light' ? L : mode === 'dark' ? D : `${L}@media (prefers-color-scheme: dark){${D}}`) + FONTS
+}
+/**
+ * One animated character for a card: blinks, glances around, talks during `talk` windows ([[pct, pct]]).
+ * Returns { svg, css } to drop into doc().
+ */
+export function face(styleName, { seed, x, y, size, mood, dur = 10, shape = 'circle', options, talk = [], looks }) {
+  const style = styles[styleName] ?? styles.buddy
+  const pts = looks ?? [[0, 0, 0.1], [18, 0, 0.1], [22, -0.8, 0], [34, -0.8, 0], [38, 0.7, -0.4], [52, 0.7, -0.4], [56, 0, 0.1], [74, 0, 0.1], [78, 0.85, 0.2], [90, 0.85, 0.2], [94, 0, 0.1], [100, 0, 0.1]]
+  return actor(style, { seed, x, y, size, shape, dur, gaze: pts, eyes: eyePoints(blinksFor(dur), dur), mouth: mouthPoints(talk.map(([a, b]) => [a, b]), dur), mood, options })
+}

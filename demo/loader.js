@@ -6,6 +6,10 @@
   window.__lvLoader = 1
   var body = document.body
   if (!body) return
+  // until ui.js turns the header nav into a burger menu, keep it hidden (no flash of open links)
+  var pre = document.createElement('style')
+  pre.textContent = 'html{scrollbar-gutter:stable}html:not(.lv-ui) header nav{visibility:hidden}'  // gutter: no sideways jump when the loader unlocks scrolling
+  document.head.appendChild(pre)
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
   var COLORS = [['#ffd166', '#e0a800'], ['#ff8fab', '#e05780'], ['#90e0ef', '#2a9dbb'], ['#b8f2a0', '#4caf50'], ['#c3b1ff', '#7f5af0'], ['#ffb38a', '#e8743b']]
   var face = function (i, s, mood) {
