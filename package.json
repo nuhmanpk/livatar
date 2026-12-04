@@ -216,8 +216,8 @@
     "bin",
     "README.md",
     "LICENSE",
-    "llms.txt",
-    "llms-full.txt",
+    "/llms.txt",
+    "/llms-full.txt",
     "skills",
     "AGENTS.md",
     "CHANGELOG.md",
@@ -225,6 +225,7 @@
     "examples",
     "demo/readme/engine.js",
     "demo/readme/profile.js",
+    "demo/readme/llms.txt",
     "action.yml"
   ],
   "scripts": {
