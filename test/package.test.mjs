@@ -14,10 +14,10 @@ if (!packed?.files) throw new Error(`unexpected npm pack output: ${JSON.stringif
 const files = packed.files.map((f) => f.path)
 
 test('npm tarball has only what the package needs', () => {
-  for (const bad of [/^src\//, /^test\//, /^demo\//, /^scripts\//, /^assets\//, /^_site\//, /^node_modules\//, /\.map$/, /^tsconfig/, /^tsup/, /^ROADMAP/, /package-lock/]) {
+  for (const bad of [/^src\//, /^test\//, /^demo\/(?!readme\/(engine|profile)\.js$)/, /^scripts\//, /^assets\//, /^_site\//, /^node_modules\//, /\.map$/, /^tsconfig/, /^tsup/, /^ROADMAP/, /package-lock/]) {
     assert.ok(!files.some((f) => bad.test(f)), `should not ship ${bad}: ${files.filter((f) => bad.test(f)).join(', ')}`)
   }
-  for (const need of ['package.json', 'README.md', 'LICENSE', 'bin/livatar.mjs', 'skills/livatar/SKILL.md', 'llms.txt', 'AGENTS.md']) assert.ok(files.includes(need), `missing ${need}`)
+  for (const need of ['package.json', 'README.md', 'LICENSE', 'bin/livatar.mjs', 'skills/livatar/SKILL.md', 'llms.txt', 'AGENTS.md', 'demo/readme/engine.js', 'demo/readme/profile.js', 'action.yml']) assert.ok(files.includes(need), `missing ${need}`)
 })
 
 test('tarball stays small', () => {

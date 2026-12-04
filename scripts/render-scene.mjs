@@ -11,7 +11,7 @@
 // Profile data is fetched fresh from GitHub; set GITHUB_TOKEN for a higher rate limit.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { renderScene } from '../demo/readme/engine.js'
-import { CARDS, TEMPLATES, fetchProfile, profileReadme } from '../demo/readme/profile.js'
+import { CARDS, TEMPLATES, fetchProfile, profileReadme, kitOptions } from '../demo/readme/profile.js'
 
 const [file, outDir = 'assets'] = process.argv.slice(2)
 if (!file) {
@@ -25,13 +25,7 @@ if (input.kit) {
   const st = input.kit
   if (!st.login) throw new Error('kit.login is required')
   const data = await fetchProfile(st.login, process.env.GITHUB_TOKEN)
-  const list = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean)
-  const o = {
-    style: st.style ?? 'memoji', mood: st.mood ?? 'happy', options: st.kind ? { [st.kindKey || 'kind']: st.kind } : undefined, repoStyle: st.repoStyle ?? 'animal',
-    theme: st.theme ?? 'auto', accent: st.accent ?? '#7f5af0', width: +(st.width ?? 840), half: st.half ?? true,
-    greeting: st.greeting ?? '', roles: list(st.roles ?? 'Developer'), socialsLine: st.socialsLine ?? '', extraSocials: list(st.extra).map((i) => ({ icon: i.toLowerCase(), text: i })),
-    repoCount: +(st.repoCount ?? 4), langCount: +(st.langCount ?? 6), includeForks: !!st.forks, langIcons: st.langIcons ?? true, hideRepos: list(st.hide),
-  }
+  const o = kitOptions(st)
   const p = { ...data, bio: st.bio ?? data.bio }
   const charP = st.seed ? { ...p, login: st.seed } : p
   const cards = st.cards ?? Object.fromEntries((TEMPLATES[st.template ?? 'Classic']?.cards ?? []).map((k) => [k, true]))

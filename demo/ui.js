@@ -254,10 +254,9 @@ new MutationObserver((ms) => {
     const face = document.createElement('span')
     face.style.cssText = 'display:block;width:38px;height:38px;line-height:0;border-radius:50%;overflow:hidden;pointer-events:none'
     a.append(face)
-    const icons = document.querySelector('#navIcons, header .nav-icons')
-    // first in the project icons, next to GitHub; the page fills that row with innerHTML, so put it back after each fill
-    const place = () => { if (icons && icons.firstChild !== a) icons.prepend(a) }
-    if (icons) { place(); new MutationObserver(place).observe(icons, { childList: true }) } else themeBtn.before(a)
+    // right next to the sun/moon toggle; other header buttons (paw, icon rows) get added later, so keep it there
+    const place = () => { if (themeBtn.previousElementSibling !== a) themeBtn.before(a) }
+    place(); new MutationObserver(place).observe(themeBtn.parentNode, { childList: true })
     const ch = mountCode(face, { style: 'notion', seed: Math.random().toString(36).slice(2), mood: 'happy' }, { alive: { intensity: 1.4, pokeMood: 'surprised' } })
     a.addEventListener('pointerenter', () => { a.style.transform = 'scale(1.08)'; ch.emote('love', 900) })
     a.addEventListener('pointerleave', () => { a.style.transform = '' })
@@ -301,6 +300,24 @@ Rules: same seed = same avatar; don't invent options (check llms-full.txt); wrap
 
 Task: ${task}`
   window.livatarAgentPrompt = prompt
+  // README studio: GitHub profile cards and scenes, rendered with the livatar CLI
+  const readmePrompt = (task = '') => `I want animated livatar cards in my GitHub README (profile README or a project README).
+
+Read this first, it has every command, card, option, template, badge and file format:
+- ${SITE}readme/llms.txt
+Studio (visual editor, same engine): ${SITE}readme/ · Source: https://github.com/nuhmanpk/livatar
+
+How to do it:
+1. Render with the CLI, never hand-write the SVG:
+   npx livatar readme <github-username> --template "Full profile" --out assets
+   (list everything: npx livatar readme --list · scenes: npx livatar scene "Meet the team" --out assets)
+2. Tune cards with --cards a,b,c and --set card.option=value (only options listed in llms.txt).
+3. Show me assets/README.livatar.md and open assets/livatar-preview.html (light + dark side by side).
+4. For a profile README the repo must be named exactly like the username; commit assets/ and paste the README.
+5. To keep it fresh, add .github/workflows/livatar.yml with uses: nuhmanpk/livatar@v1 and a livatar/kit.json.
+
+Task: ${task}`
+  window.livatarReadmePrompt = readmePrompt
 
   document.head.append(Object.assign(document.createElement('style'), { textContent: `
 .lv-agent{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -333,10 +350,10 @@ Task: ${task}`
       const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove()
     }
   }
-  window.livatarAgentCopy = async (task) => { await copy(prompt(task)); show() }
+  window.livatarAgentCopy = async (task, kind) => { await copy(kind === 'readme' ? readmePrompt(task) : prompt(task)); show() }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-agent-copy]'); if (!b) return
-    window.livatarAgentCopy(b.dataset.agentTask || '')
+    window.livatarAgentCopy(b.dataset.agentTask || '', b.dataset.agentCopy)
   })
 })()
 

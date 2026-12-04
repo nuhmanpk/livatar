@@ -52,6 +52,7 @@ await writeFile(`${out}/characters/characters.js`, shift(await readFile(r('demo/
 await page('demo/readme/index.html', 'readme')
 await writeFile(`${out}/readme/engine.js`, shift(await readFile(r('demo/readme/engine.js'), 'utf8')))
 await writeFile(`${out}/readme/profile.js`, shift(await readFile(r('demo/readme/profile.js'), 'utf8')))
+await cp(r('demo/readme/llms.txt'), `${out}/readme/llms.txt`)
 
 // permanent README scene files: every studio template, in auto/light/dark, plus the same scene with every
 // character in one style. URLs never change: /scenes/<template>[-light|-dark].svg, /scenes/<template>--<style>.svg

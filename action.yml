@@ -1,0 +1,50 @@
+name: 'livatar README art'
+description: 'Render animated livatar profile cards and scenes for your README from a JSON file, then commit them.'
+author: 'nuhmanpk'
+branding:
+  icon: 'smile'
+  color: 'purple'
+inputs:
+  config:
+    description: 'Path to the kit or scene JSON saved from the README studio (https://nuhmanpk.github.io/livatar/readme/).'
+    required: false
+    default: 'livatar/kit.json'
+  out-dir:
+    description: 'Folder the SVG files are written to.'
+    required: false
+    default: 'assets'
+  token:
+    description: 'Token for GitHub API reads (higher rate limit, full contribution calendar).'
+    required: false
+    default: ${{ github.token }}
+  commit:
+    description: 'Commit and push the files when they change.'
+    required: false
+    default: 'true'
+  commit-message:
+    description: 'Commit message.'
+    required: false
+    default: 'chore: update livatar art'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Build livatar
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund && npm run build
+    - name: Render
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+      run: node "${{ github.action_path }}/scripts/render-scene.mjs" "${{ inputs.config }}" "${{ inputs.out-dir }}"
+    - name: Commit
+      if: inputs.commit == 'true'
+      shell: bash
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add "${{ inputs.out-dir }}"
+        git diff --cached --quiet || (git commit -m "${{ inputs.commit-message }}" && git push)

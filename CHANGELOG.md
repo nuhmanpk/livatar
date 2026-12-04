@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### README studio
+- **New cards**: Streak (current/longest with date ranges, or a contribution grid your character walks along), Currently (mood changes per line), Activity (recent PRs/releases in bubbles), Tech stack (orbiting tool icons), Links (character points at each), Visitors (sign + live counter), Achievements (livatar characters as collectible badges), Wrapped (year in review story), Spotlight, Quote, Goals.
+- **Per-card settings** for every card (layouts, sorting, counts, titles, moods, seasons), stats with commits/PRs/issues and a custom picker, languages as bar/donut/list, a fixed Universe card (nothing leaves the card or collides).
+- **Badges step**: 40+ shields.io badges (profile, repo, packages, social, tech stack) with style, colour, logo and alignment.
+- **Variants**: card frames (rounded, soft, sharp, gradient, outline, glow) and fonts; 20 templates.
+- Step-by-step panel, Light / Dark / Both and Desktop / Phone previews with a small-text warning, org team scenes, seasonal scenes, gallery.
+- Every SVG gets `<desc>` text and stays readable with reduced motion; a small "made with livatar" line (opt out).
+- `npx livatar readme <user>` and `npx livatar scene <preset>` render cards locally (for agents too); `/readme/llms.txt` lists every card and option.
+- GitHub Action: `uses: nuhmanpk/livatar@v1`.
+
 ## 0.6.0
 
 ### New

@@ -136,7 +136,7 @@ const doc = (w, h, body, css, extraCss = '') => `<svg xmlns="http://www.w3.org/2
 [class]{transform-box:fill-box}
 ${extraCss}
 ${css}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.pop,.grow,.rise,.rm-show{opacity:1!important;transform:none!important}.rm-hide{opacity:0!important}}
 </style>
 ${body}
 </svg>
@@ -183,6 +183,9 @@ const STAT_GLYPHS = {
 }
 export const STAT_GLYPH_NAMES = Object.keys(STAT_GLYPHS)
 
+/** The small "made with livatar" line in a corner of every file. Opt out with credit: false. */
+export const CREDIT_URL = 'https://nuhmanpk.github.io/livatar/readme/'
+const credit = (W, H, on = true, fill) => on === false ? '' : `<text x="${f(W - 14)}" y="${f(H - 8)}" text-anchor="end" ${fill ? `fill="${fill}" opacity=".85"` : 'class="muted" opacity=".8"'} font-size="9.5">made with livatar · nuhmanpk.github.io/livatar/readme/</text>`
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const hash = (s) => { let x = 2166136261; for (const ch of String(s)) x = Math.imul(x ^ ch.charCodeAt(0), 16777619); return x >>> 0 }
 
@@ -340,7 +343,10 @@ export function renderScene(scene) {
   const mode = scene.theme ?? 'auto'
   const bg = mode === 'transparent' ? '' : `<rect width="${W}" height="${H}" rx="20" class="bg"/><rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="20" fill="none" class="line" stroke-width="1.5"/>`
   const label = `<title>${esc(scene.alt || (scene.title ? scene.title + ': ' : '') + cast.map((c) => c.name || c.seed || c.style).join(', '))}</title>`
-  return doc(W, H, label + bg + body.join('\n'), css.join('\n'), theme(mode === 'transparent' ? 'auto' : mode))
+  // screen readers get the story too, not just the title
+  const said = beats.filter((b) => b.do === 'say' && b.text).map((b) => `${cast[b.who]?.name || 'A character'} says "${b.text}"`)
+  const desc = `<desc>${esc(scene.desc || `Animated scene with ${cast.length} character${cast.length > 1 ? 's' : ''}.${said.length ? ' ' + said.join('. ') + '.' : ''}${links.length ? ' Buttons: ' + links.map((l) => l.text || l.icon).join(', ') + '.' : ''}`)}</desc>`
+  return doc(W, H, label + desc + bg + body.join('\n') + credit(W, H, scene.credit), css.join('\n'), theme(mode === 'transparent' ? 'auto' : mode))
 }
 
 const who = (style, seed, name, kind) => ({ style, seed, name, ...(kind ? { options: { kind } } : null) })
@@ -386,6 +392,10 @@ export const PRESETS = {
   'Used by': { title: 'Trusted by teams everywhere', subtitle: 'From side projects to production apps', duration: 12, size: 72, gap: 34, cast: [who('tech', 'startup', 'Startups', 'server'), who('dev', 'agency', 'Agencies'), who('human', 'indie', 'Indie devs'), who('bot', 'enterprise', 'Enterprise')], beats: [say(0.6, 2.4, 0, 'Shipped in a day 🚀'), say(3.3, 2.4, 1, 'Clients love it 💜'), say(6, 2.4, 2, 'Tiny bundle 🪶'), say(8.7, 2.4, 3, 'Passed security review ✅')], stats: [{ glyph: 'code', value: '2.4k', label: 'dependent repos' }, { glyph: 'download', value: '180k', label: 'monthly downloads', color: '#2f81f7' }] },
   'Project health': { title: 'Project health 💚', subtitle: 'Actively maintained and well tested', duration: 12, size: 80, gap: 60, cast: [who('bot', 'ci', 'CI'), who('memoji', 'maint', 'Maintainer'), who('tech', 'bench', 'Benchmarks', 'server')], beats: [say(0.5, 2.4, 0, 'All 812 tests pass ✅'), say(3.2, 2.4, 1, 'Issues answered in a day 💬'), say(5.9, 2.4, 2, 'Faster than last release ⚡'), mood(8.6, 3, 1, 'love')], stats: [{ glyph: 'check', value: '98%', label: 'test coverage', color: '#1f9d55' }, { glyph: 'bug', value: '< 1 day', label: 'median response', color: '#e8743b' }, { glyph: 'rocket', value: 'weekly', label: 'releases' }] },
   'Changelog': { title: "What's new in v3 ✨", duration: 14, size: 80, gap: 60, cast: [who('memoji', 'cl1', 'Maintainer'), who('animal', 'cl2', 'User'), who('bot', 'cl3', 'Release bot')], beats: [say(0.5, 2.6, 2, 'v3.0.0 published 📦'), say(3.4, 2.6, 0, '40% smaller bundle 🪶'), mood(6.2, 2.6, 1, 'surprised'), say(6.2, 2.6, 1, 'Dark mode?! 🌙'), say(9, 2.6, 0, 'And 12 new styles 🎨'), mood(11.8, 2, 1, 'love')], stats: [{ glyph: 'rocket', value: '12', label: 'new features' }, { glyph: 'bug', value: '48', label: 'bugs fixed', color: '#e8743b' }, { glyph: 'people', value: '23', label: 'new contributors' }] },
+  'Happy holidays': { title: 'Happy holidays ❄️', subtitle: 'Thanks for a wonderful year of open source', duration: 12, size: 80, gap: 30, cast: [who('buddy', 'snow1', null), { style: 'animal', seed: 'snow2', options: { species: 'penguin' } }, who('drink', 'cocoa', null, 'cocoa'), who('plant', 'tree', null), who('memoji', 'snow5', null)], beats: [say(0.5, 2.6, 0, 'Happy holidays! 🎄'), mood(0.5, 3, 0, 'happy'), { at: 3.4, for: 3, who: 1, do: 'sleep' }, say(4, 2.6, 4, 'Cocoa time ☕'), mood(7, 3, 2, 'love'), mood(7, 3, 3, 'love'), say(7.4, 2.6, 3, 'See you next year ✨')] },
+  'Happy new year': { title: 'Happy new year! 🎆', subtitle: 'New year, new commits', cursor: true, duration: 10, size: 60, gap: 16, perRow: 8, cast: Array.from({ length: 8 }, (_, i) => who(MIX[(i * 5) % MIX.length], 'ny' + i)), beats: [...Array.from({ length: 8 }, (_, i) => mood(1 + i * 0.5, 2.5, i, i % 2 ? 'love' : 'happy')), say(5.5, 3, 3, '3… 2… 1… 🎉')] },
+  'Spooky season': { title: 'Spooky season 🎃', subtitle: 'Boo! Bugs fear us', duration: 12, size: 84, gap: 40, cast: [who('ghost', 'boo1', null), who('monster', 'boo2', null), who('ghost', 'boo3', null)], beats: [say(0.5, 2.4, 0, 'Boo! 👻'), mood(2.9, 2.2, 1, 'surprised'), say(5.2, 2.6, 1, 'Not scared of bugs 🐛'), mood(8, 3, 2, 'happy'), say(8, 3, 2, 'Happy Halloween 🎃')] },
+  'Valentine': { title: 'Made with love 💜', subtitle: 'Thank you for every star', duration: 10, size: 96, gap: 60, cast: [who('buddy', 'val1', null), who('animal', 'val2', null)], beats: [mood(0.5, 4, 0, 'love'), say(1, 2.6, 0, 'You are awesome 💖'), mood(4, 4, 1, 'love'), say(4.6, 2.6, 1, 'No, you are! 💜')] },
   'Crowd banner': { title: 'Hello, world!', subtitle: 'Thanks for stopping by', cursor: true, duration: 10, size: 56, gap: 14, perRow: 10, cast: Array.from({ length: 20 }, (_, i) => who(['buddy', 'animal', 'food', 'plant', 'ghost', 'planet', 'monster', 'emoji'][i % 8], 'crowd' + i)), beats: [mood(5, 2, 4, 'love'), { at: 3, for: 1, who: 11, do: 'poke' }] },
 }
 
@@ -395,7 +405,8 @@ export const sceneSlug = (title) => title.toLowerCase().normalize('NFKD').replac
 export const SCENE_STYLES = ['buddy', 'animal', 'memoji', 'human', 'clay', 'bot', 'ghost', 'monster']
 
 export const PRESET_GROUPS = {
-  'Team & community': ['Meet the team', 'Core maintainers', 'Around the world', 'Team pets', 'Contributors', 'Shoutouts', 'Sponsors', 'Welcome first PR', 'Good first issues', 'Code of conduct', 'Join the community', 'Community call', 'Translators wanted', 'Hacktoberfest', 'Thanks for visiting'],
+  'Team & community': ['Meet the team', 'Core maintainers', 'Around the world', 'Team pets', 'Contributors', 'Shoutouts', 'Sponsors', 'Welcome first PR', 'Good first issues', 'Code of conduct', 'Join the community', 'Community call', 'Translators wanted', 'Thanks for visiting'],
+  'Seasonal': ['Hacktoberfest', 'Happy holidays', 'Happy new year', 'Spooky season', 'Valentine'],
   'Support & socials': ['Follow me', 'Buy me a coffee', 'Sponsor / donate', 'Star the repo', 'Get support'],
   'Repo & stats': ['Community driven', 'Awesome list', 'Repo views', 'Total downloads', 'Star milestone', 'Used by', 'Project health', 'Changelog'],
   'Dev & AI': ['Conversation', 'AI crew', 'Bug → fix', 'PR review', 'Release party', 'Standup'],
@@ -405,7 +416,7 @@ export const PRESET_GROUPS = {
 export { styles, ICONS }
 
 // ---- shared with profile.js (README profile cards) ----
-export { doc, esc, f, pc, hash }
+export { doc, esc, f, pc, hash, credit }
 /** Start a new file: fresh ids and deterministic randomness from a key. */
 export const begin = (key) => { uid = 0; reseed(hash(key)) }
 /** Light/dark CSS for a file: engine classes plus extra rules per mode. */

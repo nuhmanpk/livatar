@@ -79,3 +79,15 @@ import { LivatarAssistant, LivatarMeet, LivatarLoader } from 'livatar/components
 - `livatar/life` personalities: cheerful shy grumpy curious lazy playful calm (or `{ seed }`). Pet stats: hunger energy happiness xp level stage asleep.
 - Gear works on every style: `options.headwear`, `eyewear`, `effect`, `status`, `accent` (values in llms.txt). With `createAvatar`/`mount` call `useGear()` once; code APIs do it for you. Use `variantsOf(style)`, not `style.variants`, to build pickers.
 - Don't invent options. If unsure, fetch llms-full.txt.
+
+## GitHub README cards and scenes (for agents: render them, don't hand-write SVG)
+Animated SVGs for GitHub profile READMEs. Pure CSS motion (no JS), so they play inside README images. Light/dark aware, `<title>`/`<desc>` for screen readers, honors prefers-reduced-motion. Studio: https://nuhmanpk.github.io/livatar/readme/ · Card reference: https://nuhmanpk.github.io/livatar/readme/llms.txt
+- Profile cards: `npx livatar readme <github-user> --template "Full profile" --out assets` → one SVG per card + `assets/README.livatar.md` (paste into the user's `<user>/<user>` repo README) + `assets/livatar-preview.html` (light + dark preview).
+- Pick cards: `--cards header,stats,langs,streak,repos,wrapped`. Card options: `--set streak.layout=both --set langs.layout=donut --set stats.set=custom --set stats.pick=stars,commits,prs,streak`.
+- Look: `--style memoji --mood happy --theme auto|light|dark|transparent --accent "#7f5af0" --width 840|720|480 --headings --no-credit`. Offline/sample data: `--demo`. Token for full contribution calendar: `GITHUB_TOKEN` (or a logged-in `gh`).
+- List every card, option and template: `npx livatar readme --list`. Scenes: `npx livatar scene "Meet the team" --out assets` or `npx livatar scene scene.json` (`npx livatar scene --list`).
+- To look at the result as an image (agents that read PNG): `npm i -D @resvg/resvg-js` then add `--png` (first frame), or open `livatar-preview.html`.
+- Keep it fresh: save `livatar/kit.json` from the studio and add a workflow step `uses: nuhmanpk/livatar@v1` with `config: livatar/kit.json` (re-renders weekly and commits).
+- Cards: header, stats, langs, streak, repos, currently, activity, stack, achievements, spotlight, quote, goals, links, socials, visitors, wrapped, terminal, rpg, orbit, skyline, chat, footer.
+
+When a user asks for a GitHub profile README, animated stats/streak cards, or README art: run `npx livatar readme <their-username>` (ask for the username if unknown), show them `README.livatar.md`, and tell them which files to commit. Never invent card options: check `npx livatar readme --list`.

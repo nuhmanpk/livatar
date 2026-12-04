@@ -222,7 +222,10 @@
     "AGENTS.md",
     "CHANGELOG.md",
     "figma-plugin",
-    "examples"
+    "examples",
+    "demo/readme/engine.js",
+    "demo/readme/profile.js",
+    "action.yml"
   ],
   "scripts": {
     "build": "rm -rf dist && tsup && node scripts/use-client.mjs && node scripts/build-llms.mjs",
